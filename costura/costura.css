@@ -1,0 +1,72 @@
+/* REEVA - Kit de costura. Colores propios para no depender de otras hojas de estilo. */
+.sew-btn, .sew-tray, .sew-pill, .sew-unlock {
+  --sew-rojo: #CB1B03; --sew-teal: #25799B; --sew-teal-osc: #163c4c; --sew-crema: #F7E6CB;
+  --sew-gris: #5c7480; --sew-hilo: rgba(37,121,155,.55);
+  --sew-font: "DM Sans", "Outfit", system-ui, sans-serif;
+}
+
+.sew-layer{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:40; }
+.sew-hole.pop{ animation:sewpop .35s ease-out; transform-box:fill-box; transform-origin:center; }
+@keyframes sewpop{ 0%{ opacity:0; scale:2.2; } 100%{ opacity:1; scale:1; } }
+body.sewing{ cursor:var(--sew-cursor,crosshair); -webkit-user-select:none; user-select:none; touch-action:none; }
+body.sewing input,body.sewing textarea,body.sewing select{ -webkit-user-select:text; user-select:text; }
+body.sewing .sew-tray{ touch-action:auto; cursor:auto; }
+body.sewing.sew-scroll{ touch-action:auto; cursor:auto; }
+
+/* Botón en el navbar */
+.sew-btn{
+  position:relative; width:48px; height:48px; border-radius:50%; cursor:pointer; flex:none;
+  background:var(--sew-crema); color:var(--sew-teal-osc); border:2px dashed var(--sew-teal);
+  display:flex; align-items:center; justify-content:center; transition:transform .2s, background .2s;
+}
+.sew-btn:hover{ transform:translateY(-2px); background:#fff; }
+.sew-btn svg{ width:26px; height:26px; }
+.sew-btn[aria-expanded="true"]{ background:var(--sew-teal); color:#fff; border-color:var(--sew-teal); }
+.sew-dot{ position:absolute; top:-3px; right:-3px; width:14px; height:14px; border-radius:50%; background:var(--sew-rojo); border:2px solid var(--sew-crema); transform:scale(0); transition:transform .2s; }
+.sew-dot.on{ transform:scale(1); }
+@media(max-width:900px){ .sew-btn{ width:44px; height:44px; } }
+
+/* Panel (el navbar tiene z-index 500) */
+.sew-tray{
+  position:fixed; z-index:550; width:min(340px,calc(100vw - 24px)); padding:22px 22px 18px;
+  background:var(--sew-crema); border-radius:16px; box-shadow:0 14px 40px rgba(22,60,76,.3);
+  outline:2px dashed var(--sew-hilo); outline-offset:-9px; font-family:var(--sew-font); color:var(--sew-teal-osc);
+}
+.sew-tray[hidden]{ display:none; }
+.sew-tray .x-btn{ position:absolute; top:12px; right:14px; width:38px; height:38px; border:none; background:none; font-size:32px; line-height:1; cursor:pointer; color:var(--sew-teal-osc); }
+.sew-tray .x-btn:hover{ color:var(--sew-rojo); }
+.sew-tray h2{ font-size:26px; font-weight:800; color:var(--sew-teal); margin:0 0 2px; }
+.sew-sub{ font-size:15px; color:var(--sew-gris); margin:0 0 14px; }
+.sew-tools{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+.sew-tools button{
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 4px; cursor:pointer;
+  background:#fff; border:2px dashed var(--sew-hilo); border-radius:12px; color:var(--sew-teal-osc); font:600 13px var(--sew-font);
+}
+.sew-tools svg{ width:30px; height:30px; }
+.sew-tools button[aria-pressed="true"]{ border:2px solid var(--sew-teal); background:var(--sew-teal); color:#fff; }
+.sew-tools button[hidden],.sew-pill button[hidden]{ display:none; }
+.sew-tools button[data-tool="super"]{ border-color:#C9971C; background:#fff6d6; color:#8a6410; }
+.sew-tools button[data-tool="super"][aria-pressed="true"]{ background:#E0A800; border-color:#B8860B; color:#3b2a00; }
+.sew-colors{ display:flex; align-items:center; gap:9px; margin-bottom:14px; font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+.sew-colors span{ margin-right:4px; }
+.sew-colors .swatch{ width:30px; height:30px; padding:0; border-radius:50%; background:var(--sw); border:2px solid #fff; box-shadow:0 0 0 1.5px rgba(22,60,76,.4); cursor:pointer; }
+.sew-colors .swatch.on{ box-shadow:0 0 0 3px var(--sew-rojo); }
+.sew-actions{ display:flex; gap:10px; margin-bottom:12px; }
+.sew-actions button{ flex:1; padding:10px; cursor:pointer; border-radius:22px; background:transparent; border:2px dashed var(--sew-hilo); color:var(--sew-teal-osc); font:600 15px var(--sew-font); }
+.sew-actions button:hover{ border-color:var(--sew-rojo); color:var(--sew-rojo); }
+.sew-hint{ font-size:13.5px; line-height:1.5; color:var(--sew-gris); margin:0; }
+
+/* Barra inferior mientras una herramienta está activa */
+.sew-pill{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:560; display:flex; align-items:center; gap:10px; padding:8px 10px 8px 20px; background:var(--sew-teal-osc); color:#fff; border-radius:30px; font:600 15px var(--sew-font); box-shadow:0 8px 24px rgba(0,0,0,.3); outline:1px dashed var(--sew-crema); outline-offset:-5px; }
+.sew-pill[hidden]{ display:none; }
+.sew-pill button{ padding:8px 18px; border-radius:22px; border:none; cursor:pointer; background:var(--sew-crema); color:var(--sew-teal-osc); font:700 14px var(--sew-font); }
+
+/* Super tijeras (secreto: 3 clics en el logo) */
+.sew-cut{ position:fixed; inset:0; width:100%; height:100%; z-index:570; pointer-events:none; display:none; }
+.sew-cut.on{ display:block; }
+.sew-unlock{ position:fixed; top:104px; left:50%; transform:translateX(-50%); z-index:580; max-width:min(420px,calc(100vw - 24px)); padding:16px 22px; text-align:center; border-radius:14px; background:linear-gradient(135deg,#fff6d6,#f7d97a); color:#3b2a00; outline:2px dashed #B8860B; outline-offset:-7px; box-shadow:0 12px 34px rgba(0,0,0,.28); font-family:var(--sew-font); transition:opacity .5s; }
+.sew-unlock b{ display:block; font-weight:800; font-size:22px; margin-bottom:4px; }
+.sew-unlock span{ font-size:15px; line-height:1.45; }
+.sew-unlock.out{ opacity:0; }
+
+@media(prefers-reduced-motion:reduce){ .sew-hole.pop{ animation:none; } }

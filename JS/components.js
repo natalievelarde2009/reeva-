@@ -1,10 +1,10 @@
 // ===== 2. GLOBAL =====
 const PAGES = [
-  { key: 'home', href: '../home/index.html', label: 'Home' },
-  { key: 'collections', href: '../collection-centers/index.html', label: 'Collections Centers' },
-  { key: 'about', href: '../about-reeva/index.html', label: 'About REEVA' },
-  { key: 'marketplace', href: '../marketplace/index.html', label: 'Marketplace' },
-  { key: 'blog', href: '../blog/index.html', label: 'Blog' }
+  { key: 'home', href: 'index.html', label: 'Home' },
+  { key: 'collections', href: 'collection-centers.html', label: 'Collections Centers' },
+  { key: 'about', href: 'about-reeva.html', label: 'About REEVA' },
+  { key: 'marketplace', href: 'marketplace.html', label: 'Marketplace' },
+  { key: 'blog', href: 'blog.html', label: 'Blog' }
 ];
 let page = 'home';
 const onShow = {};
@@ -27,7 +27,7 @@ footer.innerHTML = `
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <img src="../../IMG/shared/logo.png" alt="REEVA">
+        <img src="IMG/shared/logo.png" alt="REEVA">
         <p>REEVA conecta personas, diseñadores emergentes y moda sostenible para darle una segunda vida a cada prenda.</p>
       </div>
       <div>

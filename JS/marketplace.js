@@ -1,4 +1,6 @@
 // ===== 6. MARKETPLACE =====
+// TAREA 5: agregar un chip "Favorites (0)" que guarde prendas en localStorage (botón de corazón en cada tarjeta).
+// TAREA 6: agregar la opción "Name: A to Z" al <select id="sort"> en marketplace.html y su orden aquí abajo.
 (() => {
   const grid = document.getElementById('grid');
   const chipsEl = document.getElementById('chips');

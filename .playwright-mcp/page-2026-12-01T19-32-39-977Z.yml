@@ -1,0 +1,253 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "REEVA home" [ref=e4] [cursor=pointer]:
+        - /url: index.html
+        - img "REEVA" [ref=e5]
+      - list [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Home" [ref=e8] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=e9]:
+          - link "Collections Centers" [ref=e10] [cursor=pointer]:
+            - /url: collection-centers.html
+        - listitem [ref=e11]:
+          - link "About REEVA" [ref=e12] [cursor=pointer]:
+            - /url: about-reeva.html
+        - listitem [ref=e13]:
+          - link "Marketplace" [ref=e14] [cursor=pointer]:
+            - /url: marketplace.html
+        - listitem [ref=e15]:
+          - link "Blog" [ref=e16] [cursor=pointer]:
+            - /url: blog.html
+      - generic [ref=e17]:
+        - button "Open sewing kit" [expanded] [active] [ref=e18] [cursor=pointer]
+        - link "Account" [ref=e24] [cursor=pointer]:
+          - /url: "#join"
+        - button "Open bag" [ref=e28] [cursor=pointer]:
+          - generic [ref=e32]: "0"
+  - main [ref=e33]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: One of one · Upcycled in Panamá
+        - heading "Marketplace" [level=1] [ref=e38]
+      - generic [ref=e39]:
+        - paragraph [ref=e40]: Every piece here was a forgotten garment. Now it's a single, unrepeatable design — when it's gone, it's gone.
+        - generic [ref=e41]:
+          - generic [ref=e42]: 8 pieces
+          - generic [ref=e43]: from $46
+          - generic [ref=e44]: 100% upcycled
+    - generic [ref=e48]:
+      - tablist "Categories" [ref=e49]:
+        - tab "All 8" [ref=e50] [cursor=pointer]
+        - tab "Jackets 1" [ref=e51] [cursor=pointer]
+        - tab "Tops 3" [ref=e52] [cursor=pointer]
+        - tab "Bottoms 3" [ref=e53] [cursor=pointer]
+        - tab "Dresses 1" [ref=e54] [cursor=pointer]
+      - generic [ref=e55]:
+        - searchbox "Search pieces" [ref=e60]
+        - combobox "Sort" [ref=e61] [cursor=pointer]:
+          - option "Featured" [selected]
+          - option "New drops first"
+          - 'option "Price: low to high"'
+          - 'option "Price: high to low"'
+    - generic [ref=e63]:
+      - paragraph [ref=e64]: Showing 8 of 8 pieces
+      - generic [ref=e65]:
+        - button "NEW DROP Off-Shoulder Denim Jacket Quick view + Off-Shoulder Denim Jacket $85 Jackets · Size M" [ref=e66] [cursor=pointer]:
+          - generic [ref=e67]:
+            - generic [ref=e68]: NEW DROP
+            - img "Off-Shoulder Denim Jacket" [ref=e69]
+            - generic [ref=e70]: Quick view +
+          - generic [ref=e71]:
+            - generic [ref=e72]: Off-Shoulder Denim Jacket
+            - generic [ref=e73]: $85
+          - generic [ref=e74]: Jackets · Size M
+        - button "NEW DROP Keyhole Denim Vest Quick view + Keyhole Denim Vest $52 Tops · Size S" [ref=e75] [cursor=pointer]:
+          - generic [ref=e76]:
+            - generic [ref=e77]: NEW DROP
+            - img "Keyhole Denim Vest" [ref=e78]
+            - generic [ref=e79]: Quick view +
+          - generic [ref=e80]:
+            - generic [ref=e81]: Keyhole Denim Vest
+            - generic [ref=e82]: $52
+          - generic [ref=e83]: Tops · Size S
+        - button "NEW DROP Tartan Patchwork Top Quick view + Tartan Patchwork Top $58 Tops · Size M" [ref=e84] [cursor=pointer]:
+          - generic [ref=e85]:
+            - generic [ref=e86]: NEW DROP
+            - img "Tartan Patchwork Top" [ref=e87]
+            - generic [ref=e88]: Quick view +
+          - generic [ref=e89]:
+            - generic [ref=e90]: Tartan Patchwork Top
+            - generic [ref=e91]: $58
+          - generic [ref=e92]: Tops · Size M
+        - button "Fur Trim Halter Quick view + Fur Trim Halter $64 Tops · Size S" [ref=e93] [cursor=pointer]:
+          - generic [ref=e94]:
+            - img "Fur Trim Halter" [ref=e95]
+            - generic [ref=e96]: Quick view +
+          - generic [ref=e97]:
+            - generic [ref=e98]: Fur Trim Halter
+            - generic [ref=e99]: $64
+          - generic [ref=e100]: Tops · Size S
+        - button "NEW DROP Belted Star Skirt Quick view + Belted Star Skirt $46 Bottoms · Size S" [ref=e101] [cursor=pointer]:
+          - generic [ref=e102]:
+            - generic [ref=e103]: NEW DROP
+            - img "Belted Star Skirt" [ref=e104]
+            - generic [ref=e105]: Quick view +
+          - generic [ref=e106]:
+            - generic [ref=e107]: Belted Star Skirt
+            - generic [ref=e108]: $46
+          - generic [ref=e109]: Bottoms · Size S
+        - button "Denim Chiffon Dress Quick view + Denim Chiffon Dress $78 Dresses · Size M" [ref=e110] [cursor=pointer]:
+          - generic [ref=e111]:
+            - img "Denim Chiffon Dress" [ref=e112]
+            - generic [ref=e113]: Quick view +
+          - generic [ref=e114]:
+            - generic [ref=e115]: Denim Chiffon Dress
+            - generic [ref=e116]: $78
+          - generic [ref=e117]: Dresses · Size M
+        - button "Mesh Ruffle Shorts Quick view + Mesh Ruffle Shorts $55 Bottoms · Size S" [ref=e118] [cursor=pointer]:
+          - generic [ref=e119]:
+            - img "Mesh Ruffle Shorts" [ref=e120]
+            - generic [ref=e121]: Quick view +
+          - generic [ref=e122]:
+            - generic [ref=e123]: Mesh Ruffle Shorts
+            - generic [ref=e124]: $55
+          - generic [ref=e125]: Bottoms · Size S
+        - button "Strip Patchwork Jeans Quick view + Strip Patchwork Jeans $72 Bottoms · Size L" [ref=e126] [cursor=pointer]:
+          - generic [ref=e127]:
+            - img "Strip Patchwork Jeans" [ref=e128]
+            - generic [ref=e129]: Quick view +
+          - generic [ref=e130]:
+            - generic [ref=e131]: Strip Patchwork Jeans
+            - generic [ref=e132]: $72
+          - generic [ref=e133]: Bottoms · Size L
+    - generic [ref=e135]:
+      - article [ref=e136]:
+        - generic [ref=e137]: ✂
+        - heading "Hand-made locally" [level=3] [ref=e138]
+        - paragraph [ref=e139]: Cut, patched and sewn by emerging designers in Panamá.
+      - article [ref=e140]:
+        - generic [ref=e141]: 1/1
+        - heading "One of one" [level=3] [ref=e142]
+        - paragraph [ref=e143]: No two pieces are the same. Yours will never be repeated.
+      - article [ref=e144]:
+        - generic [ref=e145]: ♻
+        - heading "Zero new fabric" [level=3] [ref=e146]
+        - paragraph [ref=e147]: Every piece is made from donated clothes, nothing else.
+      - article [ref=e148]:
+        - generic [ref=e149]: ✦
+        - heading "A story included" [level=3] [ref=e150]
+        - paragraph [ref=e151]: Each garment comes with the story of what it used to be.
+  - contentinfo [ref=e152]:
+    - generic [ref=e153]:
+      - generic [ref=e154]:
+        - generic [ref=e155]:
+          - img "REEVA" [ref=e156]
+          - paragraph [ref=e157]: REEVA conecta personas, diseñadores emergentes y moda sostenible para darle una segunda vida a cada prenda.
+        - generic [ref=e158]:
+          - heading "Explore" [level=4] [ref=e159]
+          - list [ref=e160]:
+            - listitem [ref=e161]:
+              - link "Home" [ref=e162] [cursor=pointer]:
+                - /url: index.html
+            - listitem [ref=e163]:
+              - link "Collections Centers" [ref=e164] [cursor=pointer]:
+                - /url: collection-centers.html
+            - listitem [ref=e165]:
+              - link "About REEVA" [ref=e166] [cursor=pointer]:
+                - /url: about-reeva.html
+            - listitem [ref=e167]:
+              - link "Marketplace" [ref=e168] [cursor=pointer]:
+                - /url: marketplace.html
+            - listitem [ref=e169]:
+              - link "Blog" [ref=e170] [cursor=pointer]:
+                - /url: blog.html
+        - generic [ref=e171]:
+          - heading "Contact" [level=4] [ref=e172]
+          - list [ref=e173]:
+            - listitem [ref=e174]:
+              - link "contacto@reeva.pa" [ref=e175] [cursor=pointer]:
+                - /url: mailto:contacto@reeva.pa
+            - listitem [ref=e176]:
+              - link "+507 8000-0000" [ref=e177] [cursor=pointer]:
+                - /url: tel:+50780000000
+            - listitem [ref=e178]:
+              - generic [ref=e179]: Calle de la Innovación 123,Ciudad de Panamá
+        - generic [ref=e180]:
+          - heading "Follow us" [level=4] [ref=e181]
+          - generic [ref=e182]:
+            - link "instagram" [ref=e183] [cursor=pointer]:
+              - /url: "#"
+            - link "tiktok" [ref=e188] [cursor=pointer]:
+              - /url: "#"
+            - link "facebook" [ref=e191] [cursor=pointer]:
+              - /url: "#"
+            - link "youtube" [ref=e194] [cursor=pointer]:
+              - /url: "#"
+            - link "x" [ref=e198] [cursor=pointer]:
+              - /url: "#"
+            - link "linkedin" [ref=e201] [cursor=pointer]:
+              - /url: "#"
+      - paragraph [aria-hidden] [ref=e205]: REEVA
+      - generic [ref=e206]:
+        - paragraph [ref=e207]: © 2026 REEVA. Todos los derechos reservados.
+        - paragraph [ref=e208]: Where Every Garment Tells a New Story.
+  - dialog:
+    - button "Close"
+    - generic:
+      - heading [level=3]
+      - paragraph
+      - paragraph
+      - button "Add to bag →":
+        - text: Add to bag
+        - generic: →
+  - complementary "Your bag" [ref=e209]:
+    - generic [ref=e210]:
+      - heading "Your bag" [level=3] [ref=e211]
+      - button "Close bag" [ref=e212] [cursor=pointer]
+    - list [ref=e215]:
+      - listitem [ref=e216]: Your bag is empty.Every piece here is one of one, so don't wait too long.
+    - generic [ref=e217]:
+      - generic [ref=e218]:
+        - generic [ref=e219]: Total
+        - generic [ref=e220]: $0
+      - button "Checkout →" [disabled] [ref=e221] [cursor=pointer]:
+        - text: Checkout
+        - generic [ref=e222]: →
+      - paragraph [ref=e223]
+  - navigation [ref=e225]:
+    - button "Close menu" [ref=e226] [cursor=pointer]
+    - link "Home" [ref=e229] [cursor=pointer]:
+      - /url: index.html
+    - link "Collections Centers" [ref=e230] [cursor=pointer]:
+      - /url: collection-centers.html
+    - link "About REEVA" [ref=e231] [cursor=pointer]:
+      - /url: about-reeva.html
+    - link "Marketplace" [ref=e232] [cursor=pointer]:
+      - /url: marketplace.html
+    - link "Blog" [ref=e233] [cursor=pointer]:
+      - /url: blog.html
+  - dialog "Sewing kit" [ref=e234]:
+    - button "Close sewing kit" [ref=e235] [cursor=pointer]: ×
+    - heading "Sewing kit" [level=2] [ref=e236]
+    - paragraph [ref=e237]: Sew, pierce, stamp or cut. It all stays on the page.
+    - group "Tools" [ref=e238]:
+      - button "Needle" [ref=e239] [cursor=pointer]
+      - button "Pin" [ref=e245] [cursor=pointer]
+      - button "Button" [ref=e251] [cursor=pointer]
+      - button "Star" [ref=e259] [cursor=pointer]
+      - button "Patch" [ref=e263] [cursor=pointer]
+      - button "Scissors" [ref=e267] [cursor=pointer]
+      - button "Normal" [pressed] [ref=e273] [cursor=pointer]
+    - group "Thread color" [ref=e277]:
+      - generic [ref=e278]: Thread
+      - button "Red thread" [ref=e279] [cursor=pointer]
+      - button "Teal thread" [ref=e280] [cursor=pointer]
+      - button "Navy thread" [ref=e281] [cursor=pointer]
+      - button "Sky blue thread" [ref=e282] [cursor=pointer]
+      - button "Cream thread" [ref=e283] [cursor=pointer]
+    - generic [ref=e284]:
+      - button "Undo" [ref=e285] [cursor=pointer]
+      - button "Clear all" [ref=e286] [cursor=pointer]
+    - paragraph [ref=e287]: Drag with the needle to stitch. Click or drag with the pin to make holes. Click to stamp a button, star or patch, and click a piece with the scissors to cut it. Press Esc to go back to normal. On touch screens, switch to Normal to scroll.

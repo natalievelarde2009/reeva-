@@ -2,7 +2,7 @@ const nav = document.createElement('header');
 nav.className = 'nav';
 nav.innerHTML = `
   <div class="wrap nav__in">
-    <a href="../home/index.html" class="nav__logo" aria-label="REEVA home"><img src="../../IMG/shared/logo.png" alt="REEVA"></a>
+    <a href="index.html" class="nav__logo" aria-label="REEVA home"><img src="IMG/shared/logo.png" alt="REEVA"></a>
     <ul class="nav__links">
       ${PAGES.map(p => `<li><a href="${p.href}" data-key="${p.key}">${p.label}</a></li>`).join('')}
     </ul>

@@ -2,7 +2,7 @@
 (() => {
   const POSTS = [
     {
-      id: 'waste', cat: 'Impact', date: 'Nov 10, 2026', mins: 4, img: '../../IMG/about/clasificacion.jpg',
+      id: 'waste', cat: 'Impact', date: 'Nov 10, 2026', mins: 4, img: 'IMG/about/clasificacion.jpg',
       title: 'Where do 92 million tons of clothes go every year?',
       excerpt: 'Most of what we throw away never gets a second chance. Here\'s what happens to it — and how we can change that.',
       body: [
@@ -12,7 +12,7 @@
       ]
     },
     {
-      id: 'corset', cat: 'Makers', date: 'Nov 3, 2026', mins: 5, img: '../../IMG/marketplace/halter-pelo.png', tint: '#f6d9cf',
+      id: 'corset', cat: 'Makers', date: 'Nov 3, 2026', mins: 5, img: 'IMG/marketplace/halter-pelo.png', tint: '#f6d9cf',
       title: 'Inside the workshop: how a suede skirt became a halter',
       excerpt: 'Seams, ribbons and a lot of patience. We followed one piece from donation bag to hanger.',
       body: [
@@ -22,7 +22,7 @@
       ]
     },
     {
-      id: 'style', cat: 'Style', date: 'Oct 27, 2026', mins: 3, img: '../../IMG/marketplace/jeans-tiras.png', tint: '#e3eef4',
+      id: 'style', cat: 'Style', date: 'Oct 27, 2026', mins: 3, img: 'IMG/marketplace/jeans-tiras.png', tint: '#e3eef4',
       title: '5 ways to wear patchwork denim this season',
       excerpt: 'Loud pieces, easy outfits. Our favorite ways to style upcycled denim without overthinking it.',
       body: [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      id: 'inadeh', cat: 'Community', date: 'Oct 18, 2026', mins: 4, img: '../../IMG/community/centros-comunitarios.jpg',
+      id: 'inadeh', cat: 'Community', date: 'Oct 18, 2026', mins: 4, img: 'IMG/community/centros-comunitarios.jpg',
       title: 'Learning by doing with INADEH',
       excerpt: 'Our partnership brings upcycling techniques into technical training for young designers.',
       body: [
@@ -42,7 +42,7 @@
       ]
     },
     {
-      id: 'crew', cat: 'Community', date: 'Oct 9, 2026', mins: 2, img: '../../IMG/about/equipo.jpg',
+      id: 'crew', cat: 'Community', date: 'Oct 9, 2026', mins: 2, img: 'IMG/about/equipo.jpg',
       title: 'Meet the REEVA crew',
       excerpt: 'Red hoodies, patchwork jeans and a lot of ideas. Say hi to the people behind the project.',
       body: [
@@ -52,7 +52,7 @@
       ]
     },
     {
-      id: 'oneofone', cat: 'Style', date: 'Sep 30, 2026', mins: 3, img: '../../IMG/marketplace/look-cierres.jpg',
+      id: 'oneofone', cat: 'Style', date: 'Sep 30, 2026', mins: 3, img: 'IMG/marketplace/look-cierres.jpg',
       title: 'Why one-of-one pieces matter',
       excerpt: 'In a world of mass production, wearing something that exists only once feels different.',
       body: [

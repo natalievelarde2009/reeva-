@@ -16,9 +16,39 @@ const PRODUCTS = [
   { id: 'short-tul', name: 'Mesh Ruffle Shorts', cat: 'bottoms', price: 55, size: 'S',
     made: '1 jean shorts + mesh', story: 'Dark jean shorts with long mesh ruffles cut from a party dress.' },
   { id: 'jeans-tiras', name: 'Strip Patchwork Jeans', cat: 'bottoms', price: 72, size: 'L',
-    made: '7 jeans', story: 'Dozens of denim strips in every wash, sewn side by side into wide-leg jeans.' }
+    made: '7 jeans', story: 'Dozens of denim strips in every wash, sewn side by side into wide-leg jeans.' },
+
+  // ----- Prendas que vienen del marketplace de reeva.zip (fotos reales .webp) -----
+  // img     = foto principal. img2 = segunda foto (todavía no se usa, ver TAREA 2 en cart.js).
+  // oldPrice = precio antes de la oferta (todavía no se muestra, ver TAREA 1 en cart.js).
+  // maker   = diseñador/a. OJO: nombres y notas son BORRADORES, cámbienlos por los reales.
+  { id: 'star-print-sweater', name: 'Star Print Sweater', cat: 'tops', price: 10, oldPrice: 15, size: 'M',
+    img: 'star-sweater.webp', img2: 'star-sweater-look.webp',
+    maker: { n: 'Camila R.', note: 'This sweater came to us from a donation box with a tiny hole near the collar. I covered it with one star, then another, and I couldn’t stop.' },
+    made: '1 sweater + fabric scraps', story: 'A cozy heather-grey sweater with leopard and denim star appliqués, handmade from reclaimed fabric.' },
+  { id: 'shark-patchwork-hoodie', name: 'Shark Patchwork Hoodie', cat: 'tops', price: 25, oldPrice: 35, size: 'L',
+    img: 'shark-hoodie-back.webp', img2: 'shark-hoodie-front.webp',
+    maker: { n: 'Mateo S.', note: 'The whale shark is the first animal I ever drew. I stitched it from scraps of old school uniforms and shirts that nobody wanted.' },
+    made: '1 hoodie + old uniforms', story: 'A navy hoodie with a whale-shark patchwork panel on the back, built from leftover denim and cotton pieces.' },
+  { id: 'star-patch-jeans', name: 'Star Patch Jeans', cat: 'bottoms', price: 22, oldPrice: 30, size: 'M',
+    img: 'star-jeans-front.webp', img2: 'star-jeans-back.webp',
+    maker: { n: 'Valeria M.', note: 'Two pairs of jeans nobody wanted became one. The stars are cut from a pair that was too damaged to wear.' },
+    made: '2 jeans', story: 'Wide-leg jeans with studded navy star patches on the hips. Made entirely from reclaimed denim.' },
+  { id: 'patchwork-wide-leg-jeans', name: 'Patchwork Wide-Leg Jeans', cat: 'bottoms', price: 28, oldPrice: 38, size: 'L',
+    img: 'patch-jeans-1.webp', img2: 'patch-jeans-2.webp',
+    maker: { n: 'Andrés P.', note: 'I cut up five pairs of jeans on my kitchen floor and arranged the pieces like a puzzle.' },
+    made: '5 jeans', story: 'Relaxed jeans pieced together from different washes of denim, with raw frayed edges. No two pairs are alike.' },
+  { id: 'reeva-red-hoodie', name: 'REEVA Red Hoodie', cat: 'tops', price: 20, oldPrice: 28, size: 'M',
+    img: 'red-hoodie-1.webp', img2: 'red-hoodie-2.webp',
+    maker: { n: 'Lucía T.', note: 'This was our first community hoodie. The red came out a little different every time, and we decided that was the point.' },
+    made: '1 hoodie', story: 'A soft brick-red hoodie with the REEVA emblem on the chest. Our everyday piece for the whole community.' },
+  { id: 'wide-leg-light-jeans', name: 'Wide-Leg Light Jeans', cat: 'bottoms', price: 20, oldPrice: 28, size: 'S',
+    img: 'light-jeans.webp',
+    maker: { n: 'Diego C.', note: 'Someone donated these with the hems completely worn down. I rebuilt the waist and finished each leg by hand.' },
+    made: '1 jeans', story: 'Light-wash jeans with a loose wide leg, restored and finished by hand to give them a second life.' }
 ];
-const productImg = p => '../../IMG/marketplace/' + p.id + '.png';
+// Las prendas con "img" usan esa foto; las demás usan el PNG recortado con su id.
+const productImg = p => 'IMG/marketplace/' + (p.img || p.id + '.png');
 const CATS = { jackets: 'Jackets', tops: 'Tops', bottoms: 'Bottoms', dresses: 'Dresses' };
 const findProduct = id => PRODUCTS.find(p => p.id === id);
 const CLOSET = [

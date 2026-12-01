@@ -106,6 +106,9 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .pcard__tile img { width: 74%; height: 80%; object-fit: contain; transform-origin: 50% 0; filter: drop-shadow(0 16px 16px rgba(60, 20, 0, .18)); transition: transform .8s var(--ease); }
 
 .pcard:hover .pcard__tile img { transform: rotate(-3deg) scale(1.06); }
+/* Fotos reales (prendas con "img" en products.js): llenan la tarjeta en vez de flotar como recorte */
+.pcard__tile img.is-photo { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.pcard:hover .pcard__tile img.is-photo { transform: scale(1.04); }
 
 .pcard__badge { position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 999px; background: var(--rojo); color: var(--crema); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
 

@@ -34,7 +34,7 @@
         ${HOOK}
         <span class="piece__bar">${p.hanger === 'clip' ? CLIP : WOOD}</span>
         <span class="piece__card"><span class="piece__flip">
-          <img class="piece__img" src="../../IMG/marketplace/${p.id}.png" alt="${p.name}" draggable="false">
+          <img class="piece__img" src="IMG/marketplace/${p.id}.png" alt="${p.name}" draggable="false">
           <span class="piece__back"><small>THE STORY</small><strong>${p.name}</strong><p>${p.story}</p><em>Made from: ${p.made}</em></span>
         </span></span>
       </span>`;

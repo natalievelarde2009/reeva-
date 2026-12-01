@@ -80,11 +80,16 @@ function quickView(id) {
   openLayer(modal);
 }
 window.quickView = quickView;
+// TAREAS para el marketplace (ideas tomadas del marketplace de reeva.zip):
+// TAREA 1: si la prenda tiene p.oldPrice, mostrar una etiqueta "Sale" y el precio viejo tachado (<s>$15</s> $10).
+// TAREA 2: si la prenda tiene p.img2, mostrar esa segunda foto al pasar el mouse por la tarjeta.
+// TAREA 3: mostrar "Designed by ..." debajo del nombre usando p.maker.n (no todas las prendas tienen maker).
+// TAREA 4: en quickView(), mostrar la nota del diseñador (p.maker.note) debajo de la historia.
 window.productCard = p => `
   <button class="pcard reveal" type="button" data-qv="${p.id}" data-cat="${p.cat}">
     <span class="pcard__tile">
       ${p.isNew ? '<span class="pcard__badge">NEW DROP</span>' : ''}
-      <img src="${productImg(p)}" alt="${p.name}" loading="lazy">
+      <img src="${productImg(p)}" alt="${p.name}" loading="lazy"${p.img ? ' class="is-photo"' : ''}>
       <span class="pcard__quick">Quick view +</span>
     </span>
     <span class="pcard__meta"><span class="pcard__name">${p.name}</span><span class="pcard__price">$${p.price}</span></span>
