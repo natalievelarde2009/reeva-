@@ -182,3 +182,4 @@
   .piece, .piece__flip { transition-duration: .01s !important; }
   .tag { animation: none !important; }
 }
+

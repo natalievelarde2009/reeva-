@@ -1,0 +1,690 @@
+/* =======================================================
+   MAPA 3D DE REEVA · Estilos
+   Colores de REEVA (CSS/global.css): rojo #cb1b03, azul #25799b,
+   celeste #a2c5d8, crema #f7e6cb, tinta #2a1610.
+   El tema día/noche SOLO cambia la sección del mapa (data-tema).
+
+   DONDE ESTA CADA PARTE:
+   TOKENS ........... colores por tema y por categoría
+   ENCABEZADO ....... título y cifras arriba del mapa
+   ESCENARIO ........ el marco cosido y el lienzo
+   PINES ............ botones de costura, pin activo cosido, tu ubicación
+   PANEL ............ filtros + lista (hoja deslizable en celular)
+   CONTROLES ........ zoom, girar, 2D/3D, todos, cerca de mí, tema
+   RECORRIDO ........ botón del tour y su barra
+   TARJETA .......... etiqueta de ropa con el detalle
+   SIN MAPA ......... si el mapa falla, queda la lista
+   CELULAR .......... <= 900px
+   MOVIMIENTO ....... reducir movimiento
+======================================================= */
+
+/* ---------- TOKENS ---------- */
+.mapa-seccion {
+    --m-acento: #cb1b03;
+    --m-sobre-acento: #f7e6cb;          /* crema sobre rojo: 4.9:1 */
+    --m-radio: 16px;
+    --m-radio-panel: 24px;
+    --m-curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --m-curva-hoja: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mapa-seccion[data-tema="dia"] {
+    --m-fondo: #f2dcb9;
+    --m-superficie: #fbf1e0;
+    --m-superficie-2: #f2dcb9;
+    --m-tinta: #2a1610;
+    --m-tinta-2: #6b4a3d;               /* 7:1 sobre #fbf1e0 */
+    --m-acento-texto: #b01802;
+    --m-acento-suave: rgba(203, 27, 3, 0.1);
+    --m-hilo: rgba(203, 27, 3, 0.45);
+    --m-sombra: 0 12px 30px rgba(60, 20, 0, 0.18);
+    --c-inadeh: #25799b;
+    --c-universidad: #cb1b03;
+    --c-municipio: #2a1610;
+}
+
+.mapa-seccion[data-tema="noche"] {
+    --m-fondo: #0d2530;
+    --m-superficie: #163c4c;
+    --m-superficie-2: #1f4d61;
+    --m-tinta: #f7e6cb;
+    --m-tinta-2: #c9dbe4;
+    --m-acento-texto: #ffb4a3;          /* rojo claro para texto sobre azul oscuro */
+    --m-acento-suave: rgba(255, 122, 92, 0.18);
+    --m-hilo: rgba(247, 230, 203, 0.45);
+    --m-sombra: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --c-inadeh: #a2c5d8;
+    --c-universidad: #ff7a5c;
+    --c-municipio: #f2dcb9;
+}
+
+.mapa-seccion .sr-only,
+.mapa-bloque .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- ENCABEZADO ---------- */
+.mapa-bloque { padding: 100px 0 110px; border-top: 2px dashed rgba(203, 27, 3, .2); }
+.mapa-encabezado { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 34px; }
+.mapa-encabezado .h-l { margin-top: 14px; }
+.mapa-encabezado .lead { margin-top: 18px; max-width: 52ch; }
+.mapa-resumen { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; color: var(--tinta); }
+.mapa-resumen span { font-weight: 800; letter-spacing: .04em; }
+.mapa-resumen strong { margin-right: 8px; color: var(--rojo); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.mapa-nota { margin-top: 18px; font-size: .95rem; color: var(--tinta); opacity: .85; }
+
+/* ---------- ESCENARIO: marco cosido ---------- */
+.mapa-seccion {
+    position: relative;
+    isolation: isolate;
+    height: min(780px, calc(100svh - var(--nav-h) - 32px));
+    min-height: 560px;
+    overflow: clip;
+    border-radius: var(--radius);
+    border: 2px solid var(--rojo);
+    background: var(--m-fondo);
+    color: var(--m-tinta);
+    font-family: var(--font);
+}
+
+/* Costura punteada por dentro del marco, encima del mapa */
+.mapa-seccion::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    z-index: 8;
+    border: 2px dashed var(--m-hilo);
+    border-radius: calc(var(--radius) - 8px);
+    pointer-events: none;
+}
+
+/* Más específico que .maplibregl-map (su CSS carga después y pone position: relative) */
+.mapa-seccion .mapa-lienzo { position: absolute; inset: 0; }
+
+.mapa-cargando {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    align-content: center;
+    color: var(--m-tinta-2);
+    font-weight: 800;
+    pointer-events: none;
+}
+
+/* Un botón que gira mientras carga */
+.mapa-cargando::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, var(--m-fondo) 2.2px, transparent 2.6px),
+                radial-gradient(circle at 62% 38%, var(--m-fondo) 2.2px, transparent 2.6px),
+                radial-gradient(circle at 38% 62%, var(--m-fondo) 2.2px, transparent 2.6px),
+                radial-gradient(circle at 62% 62%, var(--m-fondo) 2.2px, transparent 2.6px),
+                var(--m-acento);
+    animation: mapa-girar 1.4s linear infinite;
+}
+
+@keyframes mapa-girar { to { transform: rotate(360deg); } }
+
+.mapa-seccion.listo .mapa-cargando,
+.mapa-seccion.sin-mapa .mapa-cargando { display: none; }
+
+.mapa-saltar {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 32px;
+    min-height: 44px;
+    padding: 0 22px;
+    transform: translateX(-50%);
+    border: 2px solid var(--m-acento);
+    border-radius: 999px;
+    background: var(--m-superficie);
+    color: var(--m-acento-texto);
+    font: inherit;
+    font-weight: 800;
+    box-shadow: var(--m-sombra);
+    cursor: pointer;
+}
+
+.mapa-aviso {
+    position: absolute;
+    z-index: 6;
+    top: 24px;
+    left: calc(50% + 186px);
+    max-width: min(420px, calc(100% - 540px));
+    padding: 10px 16px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--crema);
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: var(--m-sombra);
+}
+
+/* Atribución de MapLibre legible en los dos temas */
+.mapa-seccion .maplibregl-ctrl-attrib { background: var(--m-superficie); color: var(--m-tinta-2); font-size: 11px; }
+.mapa-seccion .maplibregl-ctrl-attrib a { color: var(--m-tinta); }
+.mapa-seccion[data-tema="noche"] .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.mapa-seccion .maplibregl-ctrl-bottom-right { z-index: 4; margin: 0 14px 14px 0; }
+
+@media (max-width: 900px) {
+    .mapa-seccion .maplibregl-ctrl-bottom-right { bottom: 152px; }
+}
+
+/* ---------- PINES: botones de costura ---------- */
+.pin {
+    width: 40px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    --pin: var(--c-inadeh);
+}
+
+.pin[data-categoria="universidad"] { --pin: var(--c-universidad); }
+.pin[data-categoria="municipio"] { --pin: var(--c-municipio); }
+
+.pin-cuerpo {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 6px);
+    gap: 6px;
+    place-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--pin);
+    border: 2.5px solid var(--crema);
+    outline: 1.5px dashed var(--crema);
+    outline-offset: -8px;
+    box-shadow: 0 6px 12px rgba(42, 22, 16, 0.4);
+    transition: transform 180ms var(--m-curva-salida);
+}
+
+/* 4 agujeros del botón */
+.pin-cuerpo i { width: 6px; height: 6px; border-radius: 50%; background: var(--crema); }
+
+/* Hilo que cuelga hasta el suelo (la "punta" del pin) */
+.pin-cuerpo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 9px;
+    border-left: 2px dashed var(--pin);
+    transform: translateX(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pin:hover .pin-cuerpo { transform: scale(1.12) rotate(25deg); }
+}
+
+.pin:focus-visible { outline: none; }
+.pin:focus-visible .pin-cuerpo { box-shadow: 0 0 0 3px var(--m-tinta), 0 6px 12px rgba(42, 22, 16, 0.4); }
+
+/* Pin activo: más grande, cosido con una X de hilo y un anillo punteado que late */
+.pin.activo { z-index: 3; }
+.pin.activo .pin-cuerpo { transform: scale(1.2); }
+
+.pin.activo .pin-cuerpo::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 2px dashed var(--pin);
+    border-radius: 50%;
+    animation: mapa-latido 1.8s var(--m-curva-salida) infinite;
+}
+
+.pin.activo .pin-cuerpo i:nth-child(1) { box-shadow: 6px 6px 0 -1.5px var(--crema); }
+.pin.activo .pin-cuerpo i:nth-child(2) { box-shadow: -6px 6px 0 -1.5px var(--crema); }
+
+@keyframes mapa-latido {
+    from { transform: scale(0.85) rotate(0deg); opacity: 0.95; }
+    to { transform: scale(1.45) rotate(40deg); opacity: 0; }
+}
+
+/* Tu ubicación ("Cerca de mí") */
+.mapa-usuario {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--crema);
+    border-radius: 50%;
+    background: var(--rojo);
+    box-shadow: 0 0 0 6px rgba(203, 27, 3, 0.25);
+}
+
+/* ---------- PANEL ---------- */
+.mapa-panel {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    left: 22px;
+    bottom: 22px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 16px 12px;
+    border-radius: var(--m-radio-panel);
+    background: var(--m-superficie);
+    outline: 2px dashed var(--m-hilo);
+    outline-offset: -8px;
+    box-shadow: var(--m-sombra);
+}
+
+.mapa-panel-asa { display: none; }
+
+.mapa-panel-cabeza {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 6px;
+}
+
+.mapa-panel-cabeza h3 { font-size: 1.35rem; font-weight: 800; color: var(--m-acento-texto); }
+.mapa-conteo { color: var(--m-tinta-2); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.mapa-filtros { display: grid; gap: 10px; padding: 0 4px; }
+
+.mapa-buscar,
+.mapa-provincia {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--m-hilo);
+    border-radius: 999px;
+    background: var(--m-superficie-2);
+    color: var(--m-tinta);
+    font: inherit;
+    font-size: 16px; /* 16px evita el zoom automático en iPhone */
+}
+
+.mapa-buscar::placeholder { color: var(--m-tinta-2); }
+
+.mapa-buscar:focus-visible,
+.mapa-provincia:focus-visible { outline: none; border-color: var(--m-acento); border-style: solid; }
+
+.mapa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.mapa-chip {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 2px solid var(--m-acento);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--m-acento-texto);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--m-curva-salida);
+}
+
+.mapa-chip[aria-pressed="true"] { background: var(--m-acento); color: var(--m-sobre-acento); }
+
+.mapa-lista {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0 4px 6px;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+}
+
+.mapa-fila {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 2px dashed transparent;
+    border-radius: var(--m-radio);
+    background: transparent;
+    color: var(--m-tinta);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--m-curva-salida);
+    --pin: var(--c-inadeh);
+}
+
+.mapa-fila[data-categoria="universidad"] { --pin: var(--c-universidad); }
+.mapa-fila[data-categoria="municipio"] { --pin: var(--c-municipio); }
+
+/* Mini botón de costura del color de la categoría */
+.mapa-fila-boton {
+    display: grid;
+    grid-template-columns: repeat(2, 5px);
+    gap: 5px;
+    place-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--pin);
+    outline: 1.5px dashed var(--m-superficie);
+    outline-offset: -6px;
+}
+
+.mapa-fila-boton i { width: 5px; height: 5px; border-radius: 50%; background: var(--m-superficie); }
+
+.mapa-fila-texto { display: grid; gap: 2px; min-width: 0; }
+.mapa-fila strong { font-size: 15px; font-weight: 800; line-height: 1.25; }
+
+.mapa-fila-meta,
+.mapa-fila-extra { color: var(--m-tinta-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.mapa-fila-meta { font-weight: 800; letter-spacing: .02em; }
+
+.mapa-fila[aria-current="true"] { background: var(--m-acento-suave); border-color: var(--m-acento); }
+.mapa-fila[aria-current="true"] strong { color: var(--m-acento-texto); }
+
+.mapa-lista-vacia { padding: 16px 8px; color: var(--m-tinta-2); }
+
+@media (hover: hover) and (pointer: fine) {
+    .mapa-fila:hover { border-color: var(--m-hilo); background: var(--m-superficie-2); }
+    .mapa-fila:hover .mapa-fila-boton { transform: rotate(25deg); }
+    .mapa-fila-boton { transition: transform 200ms var(--m-curva-salida); }
+    .mapa-chip:hover { background: var(--m-acento-suave); }
+    .mapa-chip[aria-pressed="true"]:hover { background: var(--m-acento); }
+}
+
+/* ---------- CONTROLES ---------- */
+.mapa-controles {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mapa-control {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--m-acento);
+    border-radius: 50%;
+    background: var(--m-superficie);
+    color: var(--m-acento-texto);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: var(--m-sombra);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--m-curva-salida);
+}
+
+.mapa-control svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mapa-control[aria-pressed="true"] { background: var(--m-acento); color: var(--m-sobre-acento); }
+.mapa-control[aria-busy="true"] { opacity: 0.6; }
+
+@media (hover: hover) and (pointer: fine) {
+    .mapa-control:hover { background: var(--m-acento-suave); }
+    .mapa-control[aria-pressed="true"]:hover { background: var(--m-acento); }
+}
+
+/* Presión: todos los botones del mapa responden igual */
+.mapa-control:active,
+.mapa-chip:active,
+.mapa-fila:active,
+.mapa-boton:active,
+.mapa-recorrido-boton:active { transform: scale(0.96); }
+.mapa-saltar:active { transform: translateX(-50%) scale(0.96); }
+
+.mapa-seccion button:focus-visible,
+.mapa-seccion a:focus-visible { outline: 3px solid var(--m-acento); outline-offset: 2px; }
+
+/* ---------- RECORRIDO ---------- */
+.mapa-recorrido {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    right: 78px;
+    display: grid;
+    gap: 6px;
+}
+
+.mapa-recorrido[hidden] { display: none; }
+
+.mapa-recorrido-boton {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--m-acento);
+    border-radius: 999px;
+    background: var(--m-acento);
+    color: var(--m-sobre-acento);
+    font: inherit;
+    font-weight: 800;
+    box-shadow: var(--m-sombra);
+    cursor: pointer;
+    transition: transform 120ms var(--m-curva-salida);
+}
+
+/* La barra es un hilo que se va cosiendo */
+.mapa-recorrido-barra { height: 4px; overflow: hidden; border-top: 2px dashed var(--m-hilo); }
+.mapa-recorrido-progreso { display: block; height: 100%; margin-top: -2px; border-top: 2px solid var(--m-acento); transform: scaleX(0); transform-origin: left center; }
+
+/* ---------- TARJETA: etiqueta de ropa ---------- */
+.mapa-tarjeta {
+    position: absolute;
+    z-index: 5;
+    right: 78px;
+    bottom: 44px;
+    width: 340px;
+    max-height: calc(100% - 120px);
+    overflow-y: auto;
+    border-radius: var(--m-radio-panel);
+    background: var(--m-superficie);
+    color: var(--m-tinta);
+    outline: 2px dashed var(--m-hilo);
+    outline-offset: -8px;
+    box-shadow: var(--m-sombra);
+    transform-origin: 50% 0;
+    --pin: var(--c-inadeh);
+}
+
+.mapa-tarjeta[data-categoria="universidad"] { --pin: var(--c-universidad); }
+.mapa-tarjeta[data-categoria="municipio"] { --pin: var(--c-municipio); }
+.mapa-tarjeta[hidden] { display: none; }
+
+/* Franja de color arriba con el agujero de la etiqueta */
+.mapa-tarjeta-franja {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 56px 14px 22px;
+    background: var(--pin);
+    color: var(--m-superficie);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.mapa-tarjeta-franja::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--m-superficie);
+    box-shadow: inset 0 0 0 3px var(--pin), 0 0 0 2px var(--m-superficie);
+}
+
+.mapa-tarjeta-cerrar {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--m-superficie);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mapa-tarjeta-cuerpo { display: grid; gap: 10px; padding: 16px 22px 22px; }
+
+.mapa-tarjeta-meta { color: var(--m-tinta-2); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.mapa-tarjeta h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.1; color: var(--m-acento-texto); text-wrap: balance; }
+
+.mapa-tarjeta-descripcion { font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+
+.mapa-tarjeta-datos { display: grid; gap: 8px; margin: 0; padding-top: 10px; border-top: 2px dashed var(--m-hilo); }
+.mapa-tarjeta-datos div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+.mapa-tarjeta-datos dt { color: var(--m-tinta-2); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.mapa-tarjeta-datos dd { margin: 0; font-size: 14px; line-height: 1.4; }
+
+.mapa-tarjeta-aviso { padding: 8px 12px; border-radius: 12px; background: var(--m-acento-suave); font-size: 13px; font-style: italic; }
+
+.mapa-tarjeta-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+
+.mapa-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--m-acento);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--m-acento-texto);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 120ms var(--m-curva-salida);
+}
+
+.mapa-boton-principal { background: var(--m-acento); color: var(--m-sobre-acento); }
+
+@media (hover: hover) and (pointer: fine) {
+    .mapa-boton:hover { background: var(--m-acento-suave); }
+    .mapa-boton-principal:hover { background: #9e1502; }
+}
+
+/* ---------- SIN MAPA: la lista con direcciones sigue funcionando ---------- */
+.mapa-seccion.sin-mapa {
+    height: auto;
+    min-height: 0;
+    padding: 28px;
+    display: grid;
+    gap: 16px;
+}
+
+.mapa-seccion.sin-mapa .mapa-lienzo,
+.mapa-seccion.sin-mapa .mapa-controles,
+.mapa-seccion.sin-mapa .mapa-recorrido,
+.mapa-seccion.sin-mapa .mapa-saltar,
+.mapa-seccion.sin-mapa .mapa-panel-asa { display: none; }
+
+.mapa-seccion.sin-mapa .mapa-panel,
+.mapa-seccion.sin-mapa .mapa-tarjeta,
+.mapa-seccion.sin-mapa .mapa-aviso {
+    position: static;
+    width: auto;
+    max-width: 640px;
+    max-height: none;
+    transform: none;
+    box-shadow: none;
+}
+
+.mapa-seccion.sin-mapa .mapa-lista { overflow: visible; }
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 900px) {
+    .mapa-bloque { padding: 70px 0 80px; }
+    .mapa-encabezado { grid-template-columns: 1fr; gap: 18px; }
+    .mapa-resumen { flex-direction: row; flex-wrap: wrap; align-items: baseline; text-align: left; gap: 6px 22px; }
+
+    .mapa-seccion { height: calc(100svh - var(--nav-h) - 24px); min-height: 520px; }
+
+    /* Hoja deslizable: plegada muestra el asa, el título y el buscador */
+    .mapa-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: 72%;
+        padding: 0 16px 12px;
+        border-radius: var(--m-radio-panel) var(--m-radio-panel) 0 0;
+        transform: translateY(calc(100% - 152px));
+        transition: transform 380ms var(--m-curva-hoja);
+    }
+
+    .mapa-panel.abierta { z-index: 7; transform: translateY(0); }
+
+    .mapa-panel-asa {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        min-height: 44px;
+        margin: 0 -16px -6px;
+        padding: 8px 0 4px;
+        border: 0;
+        background: none;
+        color: var(--m-tinta-2);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .mapa-panel-asa-linea { width: 44px; height: 0; border-top: 3px dashed var(--m-tinta-2); }
+
+    .mapa-controles { top: 16px; right: 16px; }
+    .mapa-recorrido { top: 16px; left: 16px; right: auto; }
+
+    .mapa-aviso { top: 74px; left: 16px; right: 70px; max-width: none; transform: none; border-radius: 16px; }
+
+    .mapa-saltar { bottom: 168px; }
+
+    .mapa-tarjeta { left: 14px; right: 70px; bottom: 164px; width: auto; max-height: 46%; }
+}
+
+/* ---------- MOVIMIENTO ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .pin.activo .pin-cuerpo::before { animation: none; opacity: 0.9; }
+    .mapa-cargando::before { animation: none; }
+    .mapa-panel { transition: none; }
+    .mapa-control:active,
+    .mapa-chip:active,
+    .mapa-fila:active,
+    .mapa-boton:active,
+    .mapa-recorrido-boton:active { transform: none; }
+}
