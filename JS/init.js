@@ -5,15 +5,13 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Actualizar la página actual
-    page = document.body.dataset.page || 'home';
+    const currentPage = document.body.dataset.page || 'home';
 
-    // Ejecutar la inicialización de la página
     if (typeof onShow !== 'undefined' &&
-        typeof onShow[page] === 'function') {
+        typeof onShow[currentPage] === 'function') {
 
-        requestAnimationFrame(function () {
-            onShow[page]();
+        requestAnimationFrame(() => {
+            onShow[currentPage]();
         });
 
     }
