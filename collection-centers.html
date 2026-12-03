@@ -161,16 +161,13 @@
         </article>
       </div>
       <p class="mapa-nota">Drag to move · right-click (or two fingers) to tilt and rotate the 3D view. Locations are approximate while we confirm each address.</p>
+   
     </div>
   </section>
 
-  </main>
- 
 </main>
 
-<!-- Inicializador: debe cargarse ANTES del closet -->
-<script src="JS/init.js"></script>
-
+<!-- Estructura general de REEVA -->
 <script src="JS/products.js"></script>
 <script src="JS/components.js"></script>
 <script src="JS/navbar.js"></script>
@@ -189,6 +186,7 @@
 <script src="mapa/utilidades/formato.js"></script>
 <script src="mapa/data/lugares.js"></script>
 
+<!-- Componentes del mapa -->
 <script src="mapa/componentes/Filtros.js"></script>
 <script src="mapa/componentes/ListaLugares.js"></script>
 <script src="mapa/componentes/Tarjeta.js"></script>
@@ -196,6 +194,9 @@
 <script src="mapa/componentes/Controles.js"></script>
 <script src="mapa/componentes/Recorrido.js"></script>
 <script src="mapa/componentes/Mapa.js"></script>
+
+<!-- Inicializador: SIEMPRE AL FINAL -->
+<script src="JS/init.js"></script>
 
 </body>
 </html>
