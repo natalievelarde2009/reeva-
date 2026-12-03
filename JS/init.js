@@ -1,23 +1,19 @@
 
 /* =====================================
-   REEVA - INITIALIZATION SYSTEM
+   REEVA - PAGE INITIALIZATION
 ===================================== */
 
-// Global page functions
-var onShow = window.onShow || {};
-
-// Current page
-var page = document.body.dataset.page || 'home';
-
-// Initialize page when HTML is ready
 document.addEventListener('DOMContentLoaded', function () {
 
-    page = document.body.dataset.page || 'home';
+    const currentPage = document.body.dataset.page || 'home';
 
-    if (typeof onShow[page] === 'function') {
-        requestAnimationFrame(function () {
-            onShow[page]();
+    if (typeof onShow !== 'undefined' &&
+        typeof onShow[currentPage] === 'function') {
+
+        requestAnimationFrame(() => {
+            onShow[currentPage]();
         });
+
     }
 
 });
