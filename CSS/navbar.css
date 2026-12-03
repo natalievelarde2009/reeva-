@@ -1,6 +1,14 @@
 /* REEVA — estilos separados por sección. No eliminar el orden de carga del HTML. */
-.nav { position: sticky; top: 0; z-index: 500; height: var(--nav-h); background: rgba(247, 230, 203, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px dashed rgba(203, 27, 3, .25); }
-
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  height: var(--nav-h);
+  background: rgba(247, 230, 203, .96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px dashed rgba(203, 27, 3, .25);
+}
 .nav__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .nav__logo img { height: 58px; width: auto; transition: transform .6s var(--ease); }
