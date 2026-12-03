@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>REEVA | Page not found</title>
+  <script>
+    // GitHub Pages muestra este archivo en cualquier ruta inexistente: manda a la página 404 de REEVA.
+    (function () {
+      var seg = location.pathname.split('/')[1];
+      var base = location.hostname.slice(-10) === '.github.io' && seg ? '/' + seg + '/' : '/';
+      location.replace(base + '#notfound');
+    })();
+  </script>
+</head>
+<body></body>
+</html>
