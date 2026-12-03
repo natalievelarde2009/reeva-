@@ -3,27 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REEVA | Home</title>
+  <title>REEVA | Upcycled streetwear from Panamá</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&display=swap">
-  <link rel="stylesheet" href="CSS/global.css">
-  <link rel="stylesheet" href="CSS/navbar.css">
-  <link rel="stylesheet" href="costura/costura.css">
-  <link rel="stylesheet" href="CSS/footer.css">
-  <link rel="stylesheet" href="CSS/cart.css">
-  <link rel="stylesheet" href="CSS/home.css">
-  <link rel="stylesheet" href="CSS/collection-center.css">
-  <link rel="stylesheet" href="CSS/marketplace.css">
-  <link rel="stylesheet" href="CSS/about-reeva.css">
-  <link rel="stylesheet" href="CSS/blog.css">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body data-page="home">
-<main class="page" id="home" data-title="Home">
+  <!-- El menú, el footer, la bolsa y la vista rápida los crea script.js -->
+
+  <!-- ===== PÁGINA: HOME ===== -->
+  <main class="page" id="home" data-title="Home" hidden>
   <!-- ====== HERO: REEVA gigante + modelo ====== -->
   <section class="hero" id="hero">
     <p class="hero__tag">Where every outfit tells a new story</p>
     <div class="hero__word" aria-hidden="true"><span>R</span><span>E</span><span>E</span><span>V</span><span>A</span></div>
-    <img class="hero__model" id="heroModel" src="IMG/home/modelo-morena.png" alt="Model wearing a raw denim jacket and wide denim pants">
+    <img class="hero__model" id="heroModel" src="img/modelo-morena.png" alt="Model wearing a raw denim jacket and wide denim pants">
     <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
       <defs><path id="circ" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
       <circle cx="100" cy="100" r="96" fill="#f7e6cb"/>
@@ -41,9 +35,9 @@
       <p>REEVA connects people, local talent and sustainable fashion to give every garment a second life.</p>
       <div class="hero__proof">
         <div class="hero__dots">
-          <img src="IMG/marketplace/look-azotea-2.jpg" alt="">
-          <img src="IMG/marketplace/look-chaleco.jpg" alt="">
-          <img src="IMG/marketplace/look-camisa.jpg" alt="">
+          <img src="img/look-azotea-2.jpg" alt="">
+          <img src="img/look-chaleco.jpg" alt="">
+          <img src="img/look-camisa.jpg" alt="">
         </div>
         <p><b>450+ garments</b> living their second life</p>
       </div>
@@ -67,9 +61,9 @@
       <span>L</span><span>O</span><span>O</span><span>K</span><span>B</span><span>O</span><span>O</span><span>K</span>
     </h2>
     <div class="look__people">
-      <img class="look__p p1" src="IMG/marketplace/modelo-gorra.png" alt="Model in an oversized denim jacket and cap" data-speed=".10">
-      <img class="look__p p2" src="IMG/marketplace/modelo-ola.png" alt="Model in a wave-pattern denim jacket" data-speed=".18">
-      <img class="look__p p3" src="IMG/marketplace/modelos-negro.png" alt="Two models in black tees and wide jeans" data-speed=".06">
+      <img class="look__p p1" src="img/modelo-gorra.png" alt="Model in an oversized denim jacket and cap" data-speed=".10">
+      <img class="look__p p2" src="img/modelo-ola.png" alt="Model in a wave-pattern denim jacket" data-speed=".18">
+      <img class="look__p p3" src="img/modelos-negro.png" alt="Two models in black tees and wide jeans" data-speed=".06">
     </div>
   </section>
 
@@ -99,7 +93,7 @@
   </section>
 
   <section class="waste" id="waste">
-    <div class="waste__img"><img src="IMG/about/fast-fashion.jpg" alt="A fast-fashion billboard whose dress turns into a mountain of discarded clothes" id="wasteImg"></div>
+    <div class="waste__img"><img src="img/fast-fashion.jpg" alt="A fast-fashion billboard whose dress turns into a mountain of discarded clothes" id="wasteImg"></div>
     <div class="waste__copy">
       <p class="waste__num">Fast fashion<br>has a cost.</p>
       <p class="waste__text">92 million tons of textiles are thrown away every year.<br><b>We think they deserve better.</b></p>
@@ -110,7 +104,7 @@
   <section class="solution">
     <div class="wrap solution__grid">
       <div class="solution__photo reveal">
-        <img src="IMG/about/equipo.jpg" alt="The REEVA team wearing upcycled denim">
+        <img src="img/equipo.jpg" alt="The REEVA team wearing upcycled denim">
         <span class="sticker s1">hand-made</span>
         <span class="sticker s2">local talent ♥</span>
       </div>
@@ -141,13 +135,13 @@
       </div>
       <div class="steps">
         <article class="step reveal" data-d="1">
-          <figure class="step__photo"><img src="IMG/about/clasificacion.jpg" alt="Donated clothes being sorted"></figure>
+          <figure class="step__photo"><img src="img/clasificacion.jpg" alt="Donated clothes being sorted"></figure>
           <span class="step__num">01</span>
           <h3>Donation</h3>
           <p>Drop your forgotten clothes at a collection center.</p>
         </article>
         <article class="step reveal" data-d="2">
-          <figure class="step__photo"><img src="IMG/about/taller.jpg" alt="A tailor sewing denim scraps"></figure>
+          <figure class="step__photo"><img src="img/taller.jpg" alt="A tailor sewing denim scraps"></figure>
           <span class="step__num">02</span>
           <h3>Transformation</h3>
           <p>Local designers cut, patch and rebuild every piece.</p>
@@ -155,7 +149,7 @@
         <article class="step reveal" data-d="3">
           <figure class="step__photo step__photo--post" aria-hidden="true">
             <span class="mini">
-              <img src="IMG/marketplace/top-cuadros-tartan.png" alt="">
+              <img src="img/closet/top-cuadros-tartan.png" alt="">
               <span class="mini__row"><b>Tartan Top</b><b>$58</b></span>
               <span class="mini__story">Made from 3 flannel shirts ✦</span>
             </span>
@@ -165,7 +159,7 @@
           <p>Each piece gets a tag with its story and goes online.</p>
         </article>
         <article class="step reveal" data-d="4">
-          <figure class="step__photo"><img src="IMG/marketplace/look-chaleco.jpg" alt="Model wearing a denim vest and wide jeans"></figure>
+          <figure class="step__photo"><img src="img/look-chaleco.jpg" alt="Model wearing a denim vest and wide jeans"></figure>
           <span class="step__num">04</span>
           <h3>Purchase</h3>
           <p>Someone finds their new favorite — and the loop closes.</p>
@@ -185,10 +179,10 @@
         <p class="lead street__lead">Denim, attitude and a little chaos. This is how REEVA looks outside the closet.</p>
       </div>
       <div class="bento">
-        <figure class="bento__a reveal"><img src="IMG/marketplace/look-cierres.jpg" alt="Model in a top made of colorful zippers and baggy jeans"><figcaption>Zip-it top · one of one</figcaption></figure>
-        <figure class="bento__b bento--cut reveal" data-d="1"><img src="IMG/marketplace/modelo-sentada.png" alt="Model in a dark denim jacket and mini skirt"></figure>
-        <figure class="bento__c reveal" data-d="2"><img src="IMG/marketplace/look-camisa.jpg" alt="Model in a beige shirt and baggy jeans"></figure>
-        <figure class="bento__d reveal" data-d="3"><img src="IMG/marketplace/look-cuero.jpg" alt="Model in a leather bomber jacket"></figure>
+        <figure class="bento__a reveal"><img src="img/look-cierres.jpg" alt="Model in a top made of colorful zippers and baggy jeans"><figcaption>Zip-it top · one of one</figcaption></figure>
+        <figure class="bento__b bento--cut reveal" data-d="1"><img src="img/modelo-sentada.png" alt="Model in a dark denim jacket and mini skirt"></figure>
+        <figure class="bento__c reveal" data-d="2"><img src="img/look-camisa.jpg" alt="Model in a beige shirt and baggy jeans"></figure>
+        <figure class="bento__d reveal" data-d="3"><img src="img/look-cuero.jpg" alt="Model in a leather bomber jacket"></figure>
       </div>
     </div>
   </section>
@@ -242,22 +236,22 @@
       </div>
       <div class="allies__grid">
         <article class="ally reveal" data-d="1">
-          <div class="ally__logo"><img src="IMG/community/inadeh-logo.png" alt="INADEH"></div>
+          <div class="ally__logo"><img src="img/inadeh-logo.png" alt="INADEH"></div>
           <h3>INADEH</h3>
           <p>Technical and professional training for young fashion talent.</p>
         </article>
         <article class="ally reveal" data-d="2">
-          <div class="ally__logo"><img src="IMG/community/universidad-panama-logo.png" alt="Universidad de Panamá"></div>
+          <div class="ally__logo"><img src="img/universidad-panama-logo.png" alt="Universidad de Panamá"></div>
           <h3>Universidad de Panamá</h3>
           <p>Academic excellence driving innovation and social commitment.</p>
         </article>
         <article class="ally ally--photo reveal" data-d="3">
-          <img src="IMG/community/centros-comunitarios.jpg" alt="Community center">
+          <img src="img/centros-comunitarios.jpg" alt="Community center">
           <h3>Community centers</h3>
           <p>Local partners committed to the circular economy and textile reuse.</p>
         </article>
         <article class="ally ally--photo reveal" data-d="4">
-          <img src="IMG/community/organizaciones-ambientales.jpg" alt="Environmental organizations">
+          <img src="img/organizaciones-ambientales.jpg" alt="Environmental organizations">
           <h3>Environmental organizations</h3>
           <p>Partners in conservation and the reduction of industrial textile waste.</p>
         </article>
@@ -270,7 +264,7 @@
     <div class="wrap">
       <div class="cta__box">
         <div class="cta__tags" aria-hidden="true">
-          <img src="IMG/marketplace/etiquetas.png" alt="">
+          <img src="img/etiquetas.png" alt="">
         </div>
         <div class="cta__copy">
           <h2 class="h-xl">Got clothes<br>you don't wear?</h2>
@@ -285,15 +279,491 @@
   </section>
 
   </main>
-  <script src="JS/products.js"></script>
-  <script src="JS/components.js"></script>
-  <script src="JS/navbar.js"></script>
-  <script src="costura/costura.js"></script>
-  <script src="JS/cart.js"></script>
-  <script src="JS/animations.js"></script>
-  <script src="JS/counters.js"></script>
-  <script src="JS/router.js"></script>
-  <script src="JS/home.js"></script>
-  <script src="JS/init.js"></script>
+
+  <!-- ===== PÁGINA: COLLECTIONS CENTERS ===== -->
+  <main class="page" id="collections" data-title="Collections Centers" hidden>
+  <!-- ====== EL CLOSET ====== -->
+  <section class="closet" id="closet" aria-label="REEVA closet">
+    <img src="img/logo.png" alt="REEVA" class="closet__logo">
+    <div class="closet__rod" aria-hidden="true"><span></span></div>
+
+    <!-- las prendas se crean solas desde script.js -->
+    <div class="closet__rack" id="rack"></div>
+
+    <!-- etiquetas que cuelgan junto a la prenda abierta -->
+    <div class="tags" id="tags">
+      <button type="button" class="tag tag--blue"><b id="tagType">Top</b></button>
+      <button type="button" class="tag tag--red"><b id="tagMat">Denim</b></button>
+      <button type="button" class="tag tag--cream"><b>1/1</b></button>
+    </div>
+
+    <!-- info de la prenda abierta -->
+    <div class="info" id="info">
+      <h2 class="info__name" id="infoName"></h2>
+      <div class="info__toggle" role="group" aria-label="View">
+        <button type="button" class="on" id="btnFront">FRONT</button>
+        <button type="button" id="btnStory">STORY</button>
+      </div>
+      <p class="info__made" id="infoMade"></p>
+    </div>
+
+    <button type="button" class="closet__arrow closet__arrow--l" id="arrL" aria-label="Previous">&#8249;</button>
+    <button type="button" class="closet__arrow closet__arrow--r" id="arrR" aria-label="Next">&#8250;</button>
+    <button type="button" class="closet__back" id="btnBack">&larr; back to the rack</button>
+
+    <!-- pie del closet -->
+    <div class="closet__foot" id="foot">
+      <p><b id="count">8</b> upcycled pieces from our collection centers · drag the rack · tap a garment to see its story</p>
+    </div>
+  </section>
+
+  <!-- ====== DEBAJO DEL CLOSET ====== -->
+  <section class="below">
+    <div class="wrap below__grid">
+      <div class="below__copy">
+        <span class="eyebrow">Collections Centers</span>
+        <h2 class="h-l">Every hanger here<br>started as a donation.</h2>
+        <p class="lead">This closet shows the kind of pieces our designers make from the clothes people drop at our collection centers: jackets, tops, skirts, dresses and jeans — each one rebuilt by hand.</p>
+        <div class="below__ctas">
+          <a href="#donate" class="btn">Donate your clothes <span class="arr">&rarr;</span></a>
+          <a href="#how" class="btn btn--ghost">How it works</a>
+        </div>
+      </div>
+      <figure class="below__photo"><img src="img/modelo-conjunto.png" alt="Model wearing an upcycled denim top and mini skirt"></figure>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== PÁGINA: ABOUT REEVA ===== -->
+  <main class="page" id="about" data-title="About REEVA" hidden>
+  <!-- ====== CABECERA ====== -->
+  <section class="ahero">
+    <div class="wrap ahero__grid">
+      <div class="ahero__copy">
+        <span class="eyebrow reveal">About REEVA</span>
+        <h1 class="h-xxl reveal" data-d="1">We give clothes a <span class="stitch">second</span> story.</h1>
+        <p class="lead reveal" data-d="2">Forgotten clothes in. One-of-one pieces out.</p>
+      </div>
+      <div class="collage" id="collage">
+        <figure class="collage__a"><img src="img/look-cierres.jpg" alt="Model in a top made of zippers"></figure>
+        <figure class="collage__b"><img src="img/look-chaleco.jpg" alt="Model in a denim vest and wide jeans"></figure>
+        <img class="collage__s s1" src="img/etiquetas.png" alt="">
+        <span class="collage__tag">est. Panamá</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MANIFIESTO ====== -->
+  <section class="manifesto">
+    <div class="wrap">
+      <p class="manifesto__text" id="manifesto">Nothing new is produced. Nothing is wasted. Everything is one of one.</p>
+    </div>
+  </section>
+
+  <!-- ====== DETRÁS DE LAS COSTURAS ====== -->
+  <section class="seams">
+    <div class="wrap">
+      <div class="seams__grid">
+        <figure class="seam reveal"><img src="img/clasificacion.jpg" alt="Donated clothes being sorted"><figcaption><b>01</b> Collect</figcaption></figure>
+        <figure class="seam reveal" data-d="1"><img src="img/taller.jpg" alt="A tailor sewing denim"><figcaption><b>02</b> Transform</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MISIÓN Y VISIÓN ====== -->
+  <section class="mv">
+    <div class="wrap mv__grid">
+      <article class="mv__card reveal">
+        <span class="eyebrow">Mission</span>
+        <h2>Close the fashion loop in Panamá.</h2>
+      </article>
+      <article class="mv__card mv__card--blue reveal" data-d="1">
+        <span class="eyebrow eyebrow--cream">Vision</span>
+        <h2>A closet where every garment has a past.</h2>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== VALORES ====== -->
+  <section class="values">
+    <div class="wrap">
+      <div class="vchips">
+        <span class="vchip reveal">♻ Circular first</span>
+        <span class="vchip vchip--blue reveal" data-d="1">✂ Local talent</span>
+        <span class="vchip vchip--cream reveal" data-d="2">◎ Full transparency</span>
+        <span class="vchip reveal" data-d="3">✦ Loud &amp; joyful</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== EQUIPO ====== -->
+  <section class="team">
+    <div class="wrap team__grid">
+      <figure class="team__photo reveal">
+        <img src="img/equipo.jpg" alt="The REEVA team in red hoodies and patchwork jeans">
+      </figure>
+      <div class="team__copy">
+        <span class="eyebrow">The crew</span>
+        <h2 class="h-l reveal">Young, local and a little obsessed with denim.</h2>
+        <div class="team__nums reveal" data-d="1">
+          <div><b><span data-count="500">0</span>+</b><span>designers</span></div>
+          <div><b><span data-count="450">0</span></b><span>pieces</span></div>
+          <div><b><span data-count="12500">0</span></b><span>kg saved</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DONAR ====== -->
+  <section class="donate" id="donate">
+    <div class="wrap">
+      <div class="donate__head">
+        <span class="eyebrow eyebrow--cream">Donate</span>
+        <h2 class="h-xl reveal">Your old clothes,<br>someone's new favorite.</h2>
+      </div>
+      <div class="donate__grid">
+        <ol class="donate__steps">
+          <li class="reveal"><b>Sort</b> Clothes you haven't worn in a year.</li>
+          <li class="reveal" data-d="1"><b>Wash</b> Clean and dry, in a bag or box.</li>
+          <li class="reveal" data-d="2"><b>Drop off</b> At a REEVA collection center.</li>
+          <li class="donate__note reveal" data-d="3">✓ Denim, cotton, canvas &nbsp; ✕ Underwear, shoes, wet clothes</li>
+        </ol>
+        <form class="dform reveal" data-d="1" id="dform">
+          <h3>Tell us you're coming</h3>
+          <label>Your name <input name="name" required placeholder="Ana Pérez"></label>
+          <label>Email <input name="email" type="email" required placeholder="ana@email.com"></label>
+          <label>How many bags?
+            <select name="bags"><option>1 bag</option><option>2–3 bags</option><option>4 or more</option></select>
+          </label>
+          <button class="btn btn--cream" type="submit">Schedule my donation <span class="arr">&rarr;</span></button>
+          <p class="dform__msg" id="dmsg" role="status"></p>
+          <p class="dform__addr">Calle de la Innovación 123, Ciudad de Panamá</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DISEÑADORES ====== -->
+  <section class="join" id="join">
+    <div class="wrap join__box reveal">
+      <div>
+        <span class="eyebrow">For designers</span>
+        <h2 class="h-l">Can you turn a jean into a jacket?</h2>
+      </div>
+      <form class="join__form" id="jform">
+        <input type="email" required placeholder="your@email.com" aria-label="Email">
+        <button class="btn" type="submit">Join the network <span class="arr">&rarr;</span></button>
+        <p class="dform__msg" id="jmsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== PÁGINA: MARKETPLACE ===== -->
+  <main class="page" id="marketplace" data-title="Marketplace" hidden>
+  <!-- ====== CABECERA ====== -->
+  <section class="phead">
+    <div class="wrap phead__grid">
+      <div>
+        <span class="eyebrow reveal">One of one · Upcycled in Panamá</span>
+        <h1 class="h-xxl reveal" data-d="1">Market<span class="phead__accent">place</span></h1>
+      </div>
+      <div class="phead__side reveal" data-d="2">
+        <p class="lead">Every piece here was a forgotten garment. Now it's a single, unrepeatable design — when it's gone, it's gone.</p>
+        <div class="phead__facts">
+          <span><b id="fCount">17</b> pieces</span>
+          <span>from <b id="fFrom">$38</b></span>
+          <span><b>100%</b> upcycled</span>
+        </div>
+      </div>
+    </div>
+    <div class="phead__strip" aria-hidden="true" id="strip"></div>
+  </section>
+
+  <!-- ====== FILTROS ====== -->
+  <div class="toolbar">
+    <div class="wrap toolbar__in">
+      <div class="toolbar__chips" id="chips" role="tablist" aria-label="Categories"></div>
+      <div class="toolbar__right">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Search pieces" aria-label="Search pieces">
+        </label>
+        <select id="sort" class="sort" aria-label="Sort">
+          <option value="featured">Featured</option>
+          <option value="new">New drops first</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PRENDAS ====== -->
+  <section class="shop">
+    <div class="wrap">
+      <p class="shop__count" id="resCount"></p>
+      <div class="shop__grid" id="grid"></div>
+      <div class="shop__empty" id="empty" hidden>
+        <p class="h-l">Nothing on this rack…</p>
+        <p class="lead">Try another word or category — new drops land every week.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROMESA ====== -->
+  <section class="promise">
+    <div class="wrap promise__grid">
+      <article class="promise__item reveal">
+        <span class="promise__icon">✂</span>
+        <h3>Hand-made locally</h3>
+        <p>Cut, patched and sewn by emerging designers in Panamá.</p>
+      </article>
+      <article class="promise__item reveal" data-d="1">
+        <span class="promise__icon">1/1</span>
+        <h3>One of one</h3>
+        <p>No two pieces are the same. Yours will never be repeated.</p>
+      </article>
+      <article class="promise__item reveal" data-d="2">
+        <span class="promise__icon">♻</span>
+        <h3>Zero new fabric</h3>
+        <p>Every piece is made from donated clothes, nothing else.</p>
+      </article>
+      <article class="promise__item reveal" data-d="3">
+        <span class="promise__icon">✦</span>
+        <h3>A story included</h3>
+        <p>Each garment comes with the story of what it used to be.</p>
+      </article>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== PÁGINA: BLOG ===== -->
+  <main class="page" id="blog" data-title="Blog" hidden>
+  <section class="phead phead--blog">
+    <div class="wrap phead__grid">
+      <div>
+        <span class="eyebrow reveal">Stories from the rack</span>
+        <h1 class="h-xxl reveal" data-d="1">The <span class="phead__accent">Blog</span></h1>
+      </div>
+      <p class="lead reveal" data-d="2">Notes on waste, makers, style and the people behind every REEVA piece.</p>
+    </div>
+  </section>
+
+  <section class="blog">
+    <div class="wrap">
+      <article class="feature reveal" id="feature" tabindex="0"></article>
+
+      <div class="toolbar__chips blog__chips" id="bchips"></div>
+      <div class="posts" id="posts"></div>
+
+      <div class="news reveal">
+        <div>
+          <h2 class="h-l">New drops &amp; stories,<br>once a month.</h2>
+          <p class="lead">No spam — just the pieces that are about to land and the people who made them.</p>
+        </div>
+        <form class="join__form" id="nform">
+          <input type="email" required placeholder="your@email.com" aria-label="Email">
+          <button class="btn btn--cream" type="submit">Subscribe <span class="arr">&rarr;</span></button>
+          <p class="dform__msg" id="nmsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- lector de artículos -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="reader__bar"><span id="rProgress"></span></div>
+    <button class="icon-btn reader__close" id="rClose" type="button" aria-label="Close article">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <article class="reader__in">
+      <span class="eyebrow" id="rMeta"></span>
+      <h2 id="rTitle"></h2>
+      <div class="reader__img" id="rImg"></div>
+      <div class="reader__body" id="rBody"></div>
+      <button class="btn btn--ghost" id="rNext" type="button">Next story <span class="arr">&rarr;</span></button>
+    </article>
+  </div>
+
+  </main>
+
+  <!-- ===== PÁGINA: CHECKOUT ===== -->
+  <main class="page" id="checkout" data-title="Checkout" hidden>
+  <section class="phead phead--blog">
+    <div class="wrap phead__grid">
+      <div>
+        <span class="eyebrow">Your bag</span>
+        <h1 class="h-xxl">Check<span class="phead__accent">out</span></h1>
+      </div>
+      <p class="lead">Every piece is one of one, so there are no quantities: if it's in your bag, it's yours to claim.</p>
+    </div>
+  </section>
+
+  <section class="cart">
+    <div class="wrap cart__grid" id="cartGrid">
+      <div class="cart__items">
+        <h2 class="h-l">Your pieces</h2>
+        <ul class="cart__list" id="cartList"></ul>
+        <div class="cart__empty" id="cartEmpty" hidden>
+          <p class="h-l">Your bag is empty.</p>
+          <p class="lead">Every piece here is one of one, so don't wait too long.</p>
+          <a href="#marketplace" class="btn">Browse the Marketplace <span class="arr">&rarr;</span></a>
+        </div>
+        <div class="cart__total" id="cartTotalRow"><span>Total</span><span id="cartTotal">$0</span></div>
+      </div>
+
+      <form class="dform cform" id="checkoutForm" data-validate novalidate>
+        <h3>Your details</h3>
+        <label>Full name <input name="name" required placeholder="Ana Pérez" autocomplete="name" maxlength="60"></label>
+        <label>Email <input name="email" type="email" required placeholder="ana@email.com" autocomplete="email" maxlength="254"></label>
+        <div class="cform__row">
+          <label>Phone <input name="phone" type="tel" required placeholder="+507 6000-0000" autocomplete="tel" maxlength="20"></label>
+          <label>City <input name="city" required placeholder="Panama City" autocomplete="address-level2" maxlength="60"></label>
+        </div>
+        <label>Delivery address <input name="address" required placeholder="Street, building, apartment" autocomplete="street-address" maxlength="120"></label>
+        <label>Notes (optional) <textarea name="notes" maxlength="300" placeholder="Anything we should know?"></textarea></label>
+        <button class="btn" type="submit" id="placeOrder">Place order <span class="arr">&rarr;</span></button>
+        <p class="cform__note">This is a demo checkout: no payment is taken and your order is saved only in this browser.</p>
+      </form>
+    </div>
+
+    <div class="wrap" id="orderDone" hidden>
+      <div class="order" role="status">
+        <span class="eyebrow eyebrow--cream">Order received</span>
+        <h2 class="h-xl">Thank you, <span id="orderName"></span>!</h2>
+        <p class="order__id" id="orderId"></p>
+        <p class="lead">We'll email you to arrange delivery. Your pieces:</p>
+        <ul class="order__list" id="orderItems"></ul>
+        <a href="#marketplace" class="btn btn--cream">Keep browsing <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== PÁGINA: FAQ ===== -->
+  <main class="page" id="faq" data-title="FAQ" hidden>
+  <section class="sheet">
+    <div class="wrap">
+      <div class="sheet__head">
+        <span class="eyebrow">Help</span>
+        <h1 class="h-xxl">F<span class="phead__accent">A</span>Q</h1>
+        <p class="lead">Quick answers about donating, buying and how REEVA works.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is REEVA?</summary>
+          <p>REEVA connects donors, emerging designers and conscious buyers. We turn forgotten clothes into one-of-one upcycled pieces made in Panamá.</p>
+        </details>
+        <details>
+          <summary>How do I donate my clothes?</summary>
+          <p>Sort clothes you haven't worn in a year, wash and dry them, and drop them in a bag or box at a REEVA collection center. You can tell us you're coming from the donation form on the <a href="#donate">About page</a>.</p>
+        </details>
+        <details>
+          <summary>What can I donate?</summary>
+          <p>Denim, cotton and canvas work best. We can't accept underwear, shoes or wet clothes.</p>
+        </details>
+        <details>
+          <summary>Why is every piece "one of one"?</summary>
+          <p>Each piece starts from a different garment, so no two are ever the same. When it's gone, it's gone, and that is why the bag has no quantities.</p>
+        </details>
+        <details>
+          <summary>How do I buy a piece?</summary>
+          <p>Open the <a href="#marketplace">Marketplace</a>, tap a piece to see its story, add it to your bag and go to checkout. Fill in your details and place the order.</p>
+        </details>
+        <details>
+          <summary>Is the checkout real?</summary>
+          <p>This website is a school demo. No payment is taken and orders are stored only in your own browser.</p>
+        </details>
+        <details>
+          <summary>How can I join as a designer?</summary>
+          <p>Leave your email in the "For designers" section of the <a href="#join">About page</a> and we'll be in touch.</p>
+        </details>
+        <details>
+          <summary>Who can I contact?</summary>
+          <p>Write to <a href="mailto:contacto@reeva.pa">contacto@reeva.pa</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== PÁGINA: PRIVACY ===== -->
+  <main class="page" id="privacy" data-title="Privacy policy" hidden>
+  <section class="sheet">
+    <div class="wrap">
+      <div class="sheet__head">
+        <span class="eyebrow">Legal</span>
+        <h1 class="h-xl">Privacy policy</h1>
+      </div>
+      <div class="prose">
+        <p class="updated">Last updated: December 2, 2026</p>
+        <p>REEVA is a school project that shows how an upcycled fashion marketplace could work. This page explains what happens with the information you type on this website.</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li>Donation form: your name, email and the number of bags.</li>
+          <li>Designer network and newsletter: your email.</li>
+          <li>Checkout: your name, email, phone, city, delivery address and optional notes.</li>
+        </ul>
+        <h2>Where it is stored</h2>
+        <p>In this demo, your bag and orders are saved only in your own browser (local storage). They are not sent to a server and they disappear if you clear your browser data or switch browsers or devices.</p>
+        <h2>How we use it</h2>
+        <p>Only to show you the result of the action you took, such as a confirmation message. We do not sell or share your information and we do not use advertising trackers.</p>
+        <h2>Third-party services</h2>
+        <p>The site loads a font from Google Fonts, which means your browser contacts Google to download it.</p>
+        <h2>Your choices</h2>
+        <p>You can clear your bag and orders at any time by clearing this site's data in your browser settings.</p>
+        <h2>Contact</h2>
+        <p>Questions? Write to <a href="mailto:contacto@reeva.pa">contacto@reeva.pa</a>.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== PÁGINA: TERMS ===== -->
+  <main class="page" id="terms" data-title="Terms of use" hidden>
+  <section class="sheet">
+    <div class="wrap">
+      <div class="sheet__head">
+        <span class="eyebrow">Legal</span>
+        <h1 class="h-xl">Terms of use</h1>
+      </div>
+      <div class="prose">
+        <p class="updated">Last updated: December 2, 2026</p>
+        <p>By using this website you agree to the following terms. REEVA is a school project, so the shop works as a demonstration.</p>
+        <h2>Demo checkout</h2>
+        <p>Placing an order on this site does not charge you and does not create a binding purchase. No garment is reserved or shipped.</p>
+        <h2>One-of-one pieces</h2>
+        <p>Every piece is made from a different donated garment and exists only once. Photos and descriptions are as accurate as we can make them, but small differences are part of upcycling.</p>
+        <h2>Donations</h2>
+        <p>Donated clothes become the property of REEVA and may be reworked, resold or recycled. Please donate only items that are clean and dry.</p>
+        <h2>Content</h2>
+        <p>The text, images and design of this site belong to the REEVA team. Please ask before reusing them.</p>
+        <h2>Changes</h2>
+        <p>We may update these terms. The date at the top shows the latest version.</p>
+        <h2>Contact</h2>
+        <p>Questions? Write to <a href="mailto:contacto@reeva.pa">contacto@reeva.pa</a>.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===== PÁGINA: 404 (enlace desconocido) ===== -->
+  <main class="page" id="notfound" data-title="Page not found" hidden>
+  <section class="wrap center-page">
+    <span class="eyebrow">Error 404</span>
+    <h1 class="h-xxl">Oops<span class="phead__accent">.</span></h1>
+    <p class="lead">This hanger is empty: the page you're looking for doesn't exist or was moved.</p>
+    <div class="center-page__ctas">
+      <a href="#home" class="btn">Back home <span class="arr">&rarr;</span></a>
+      <a href="#marketplace" class="btn btn--ghost">Visit the Marketplace</a>
+    </div>
+  </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
