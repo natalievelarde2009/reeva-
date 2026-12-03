@@ -1,24 +1,23 @@
 
-/* ==========================================
-   REEVA - INICIALIZADOR GENERAL
-   Activa las funciones correspondientes
-   a cada página.
-========================================== */
+/* =====================================
+   REEVA - INITIALIZATION SYSTEM
+===================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+// Global page functions
+var onShow = window.onShow || {};
 
-  // Identificar la página actual
-  page = document.body.dataset.page || 'home';
+// Current page
+var page = document.body.dataset.page || 'home';
 
-  // Ejecutar la función de inicialización
-  // correspondiente a la página
-  if (typeof onShow !== 'undefined' &&
-      typeof onShow[page] === 'function') {
+// Initialize page when HTML is ready
+document.addEventListener('DOMContentLoaded', function () {
 
-    requestAnimationFrame(() => {
-      onShow[page]();
-    });
+    page = document.body.dataset.page || 'home';
 
-  }
+    if (typeof onShow[page] === 'function') {
+        requestAnimationFrame(function () {
+            onShow[page]();
+        });
+    }
 
 });
