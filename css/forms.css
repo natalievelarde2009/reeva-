@@ -1,0 +1,8 @@
+/* REEVA | forms.css — mensajes de validación bajo cada campo (js/validacion.js). */
+/* Validación: mensajes de error bajo cada campo */
+.field-error { display: block; min-height: 0; color: var(--rojo-osc); font-size: .82rem; font-weight: 800; line-height: 1.3; }
+.field-error:empty { display: none; }
+.dform input[aria-invalid="true"], .dform select[aria-invalid="true"], .dform textarea[aria-invalid="true"] { border-color: var(--rojo); background: #fff3ee; }
+.join__form input[aria-invalid="true"] { border-color: var(--rojo); background: #fff3ee; }
+.join__form .field-error { flex-basis: 100%; padding-left: 22px; }
+.news .field-error { color: var(--crema); }

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REEVA | Collections Centers</title>
+  <meta name="description" content="Walk into the REEVA closet: upcycled jackets, tops, skirts and jeans made from clothes donated at our collection centers.">
+  <meta name="theme-color" content="#cb1b03">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="REEVA">
+  <meta property="og:title" content="REEVA | Collections Centers">
+  <meta property="og:description" content="Walk into the REEVA closet: upcycled jackets, tops, skirts and jeans made from clothes donated at our collection centers.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&display=swap">
+  <link rel="icon" type="image/png" href="img/home/favicon.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="costura/costura.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/collection-center.css">
+  <link rel="stylesheet" href="css/marketplace.css">
+  <link rel="stylesheet" href="css/about-reeva.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/info.css">
+  <link rel="stylesheet" href="mapa/estilos/mapa.css">
+</head>
+<body data-page="collections">
+  <!-- El navbar, el footer, la bolsa y la vista rápida los crean js/navbar.js y js/components.js (una sola vez para todo el sitio) -->
+<main class="page" id="collections" data-title="Collections Centers">
+  <!-- ====== EL CLOSET ====== -->
+  <section class="closet" id="closet" aria-label="REEVA closet">
+    <img src="img/shared/logo.webp" alt="REEVA" class="closet__logo">
+    <div class="closet__rod" aria-hidden="true"><span></span></div>
+
+    <!-- las prendas se crean solas desde js/collection-centers.js -->
+    <div class="closet__rack" id="rack"></div>
+
+    <!-- etiquetas que cuelgan junto a la prenda abierta -->
+    <div class="tags" id="tags">
+      <button type="button" class="tag tag--blue"><b id="tagType">Top</b></button>
+      <button type="button" class="tag tag--red"><b id="tagMat">Denim</b></button>
+      <button type="button" class="tag tag--cream"><b>1/1</b></button>
+    </div>
+
+    <!-- info de la prenda abierta -->
+    <div class="info" id="info">
+      <h2 class="info__name" id="infoName"></h2>
+      <div class="info__toggle" role="group" aria-label="View">
+        <button type="button" class="on" id="btnFront">FRONT</button>
+        <button type="button" id="btnStory">STORY</button>
+      </div>
+      <p class="info__made" id="infoMade"></p>
+    </div>
+
+    <button type="button" class="closet__arrow closet__arrow--l" id="arrL" aria-label="Previous">&#8249;</button>
+    <button type="button" class="closet__arrow closet__arrow--r" id="arrR" aria-label="Next">&#8250;</button>
+    <button type="button" class="closet__back" id="btnBack">&larr; back to the rack</button>
+
+    <!-- pie del closet -->
+    <div class="closet__foot" id="foot">
+      <p><b id="count">8</b> upcycled pieces from our collection centers · drag the rack · tap a garment to see its story</p>
+    </div>
+  </section>
+
+  <!-- ====== DEBAJO DEL CLOSET ====== -->
+  <section class="below">
+    <div class="wrap below__grid">
+      <div class="below__copy">
+        <span class="eyebrow">Collections Centers</span>
+        <h2 class="h-l">Every hanger here<br>started as a donation.</h2>
+        <p class="lead">This closet shows the kind of pieces our designers make from the clothes people drop at our collection centers: jackets, tops, skirts, dresses and jeans — each one rebuilt by hand.</p>
+        <div class="below__ctas">
+          <a href="about-reeva.html#donate" class="btn">Donate your clothes <span class="arr">&rarr;</span></a>
+          <a href="index.html#how" class="btn btn--ghost">How it works</a>
+        </div>
+      </div>
+      <figure class="below__photo"><img src="img/marketplace/modelo-conjunto.webp" alt="Model wearing an upcycled denim top and mini skirt"></figure>
+    </div>
+  </section>
+
+  <!-- ====== MAPA 3D DE PUNTOS DE COLECCIÓN (carpeta mapa/) ====== -->
+  <section class="mapa-bloque" id="map" aria-labelledby="mapa-titulo">
+    <div class="wrap">
+      <div class="mapa-encabezado">
+        <div>
+          <span class="eyebrow">Drop-off points</span>
+          <h2 class="h-l" id="mapa-titulo">Find a REEVA<br>collection point.</h2>
+          <p class="lead">Bring the clothes you no longer wear to any INADEH center, University of Panamá campus or municipal office. We pick them up and give them a second life.</p>
+        </div>
+        <p class="mapa-resumen">
+          <span><strong data-cuenta="todas">36</strong>points</span>
+          <span><strong data-cuenta="inadeh">12</strong>INADEH</span>
+          <span><strong data-cuenta="universidad">11</strong>university campuses</span>
+          <span><strong data-cuenta="municipio">13</strong>municipalities</span>
+        </p>
+      </div>
+
+      <div class="mapa-seccion" id="mapa-seccion" data-tema="dia">
+        <div class="mapa-lienzo" id="mapa-lienzo" role="region" aria-label="3D map of REEVA collection points in Panamá"></div>
+        <p class="mapa-cargando" aria-hidden="true">Threading the map…</p>
+        <button type="button" class="mapa-saltar" hidden>Skip intro</button>
+        <p class="mapa-aviso" role="status" aria-live="polite" hidden></p>
+
+        <!-- PANEL: filtros + lista -->
+        <div class="mapa-panel">
+          <button type="button" class="mapa-panel-asa" aria-expanded="false" aria-controls="mapa-lista">
+            <span class="mapa-panel-asa-linea" aria-hidden="true"></span>
+            <span>Show list</span>
+          </button>
+          <div class="mapa-panel-cabeza">
+            <h3>Collection points</h3>
+            <span class="mapa-conteo" id="mapa-conteo"></span>
+          </div>
+          <!-- FILTROS -->
+          <div class="mapa-filtros">
+            <label class="sr-only" for="mapa-buscar">Search a collection point</label>
+            <input type="search" class="mapa-buscar" id="mapa-buscar" placeholder="Search a city or place" autocomplete="off">
+            <div class="mapa-chips" role="group" aria-label="Type of collection point">
+              <button type="button" class="mapa-chip" data-categoria="todas" aria-pressed="true">All</button>
+              <button type="button" class="mapa-chip" data-categoria="inadeh" aria-pressed="false">INADEH</button>
+              <button type="button" class="mapa-chip" data-categoria="universidad" aria-pressed="false">University</button>
+              <button type="button" class="mapa-chip" data-categoria="municipio" aria-pressed="false">Municipalities</button>
+            </div>
+            <label class="sr-only" for="mapa-provincia">Province</label>
+            <select class="mapa-provincia" id="mapa-provincia">
+              <option value="">All provinces</option>
+            </select>
+          </div>
+          <ul class="mapa-lista" id="mapa-lista" aria-label="Collection points"></ul>
+        </div>
+
+        <!-- CONTROLES -->
+        <div class="mapa-controles" role="group" aria-label="Map controls">
+          <button type="button" class="mapa-control" data-control="acercar" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="mapa-control" data-control="alejar" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" class="mapa-control" data-control="girar" aria-label="Rotate the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+          <button type="button" class="mapa-control" data-control="modo3d" aria-label="3D view"><span class="control-texto">3D</span></button>
+          <button type="button" class="mapa-control" data-control="todos" aria-label="See all Panamá"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button type="button" class="mapa-control" data-control="cerca" aria-label="Collection point near me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
+          <button type="button" class="mapa-control" data-control="tema" aria-label="Night map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+        </div>
+
+        <!-- RECORRIDO -->
+        <div class="mapa-recorrido" hidden>
+          <button type="button" class="mapa-recorrido-boton" aria-pressed="false"><span class="mapa-recorrido-texto">Start tour</span></button>
+          <div class="mapa-recorrido-barra" aria-hidden="true"><span class="mapa-recorrido-progreso"></span></div>
+        </div>
+
+        <!-- TARJETA DEL LUGAR (etiqueta de ropa) -->
+        <article class="mapa-tarjeta" hidden tabindex="-1" aria-labelledby="mapa-tarjeta-nombre">
+          <div class="mapa-tarjeta-franja"><span data-campo="categoria"></span></div>
+          <button type="button" class="mapa-tarjeta-cerrar" aria-label="Close">&times;</button>
+          <div class="mapa-tarjeta-cuerpo">
+            <p class="mapa-tarjeta-meta"><span data-campo="provincia"></span><span data-campo="distancia"></span></p>
+            <h3 id="mapa-tarjeta-nombre" data-campo="nombre"></h3>
+            <p class="mapa-tarjeta-descripcion" data-campo="descripcion"></p>
+            <dl class="mapa-tarjeta-datos">
+              <div><dt>Where</dt><dd data-campo="direccion"></dd></div>
+              <div><dt>Hours</dt><dd data-campo="horario"></dd></div>
+              <div><dt>We take</dt><dd data-campo="acepta"></dd></div>
+            </dl>
+            <p class="mapa-tarjeta-aviso" data-campo="aviso" hidden></p>
+            <div class="mapa-tarjeta-acciones">
+              <a class="mapa-boton mapa-boton-principal" data-accion="google" target="_blank" rel="noopener">Google Maps</a>
+              <a class="mapa-boton" data-accion="waze" target="_blank" rel="noopener">Waze</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="mapa-nota">Drag to move · right-click (or two fingers) to tilt and rotate the 3D view. Locations are approximate while we confirm each address.</p>
+   
+    </div>
+  </section>
+
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="costura/costura.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/counters.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/collection-centers.js"></script>
+
+  <!-- Mapa 3D -->
+  <script src="mapa/utilidades/distancia.js"></script>
+  <script src="mapa/utilidades/enlaces.js"></script>
+  <script src="mapa/utilidades/formato.js"></script>
+  <script src="mapa/data/lugares.js"></script>
+  <script src="mapa/componentes/Filtros.js"></script>
+  <script src="mapa/componentes/ListaLugares.js"></script>
+  <script src="mapa/componentes/Tarjeta.js"></script>
+  <script src="mapa/componentes/Marcadores.js"></script>
+  <script src="mapa/componentes/Controles.js"></script>
+  <script src="mapa/componentes/Recorrido.js"></script>
+  <script src="mapa/componentes/Mapa.js"></script>
+</body>
+</html>

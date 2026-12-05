@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REEVA | Checkout</title>
+  <meta name="description" content="Review your bag and check out your one-of-one REEVA pieces.">
+  <meta name="theme-color" content="#cb1b03">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="REEVA">
+  <meta property="og:title" content="REEVA | Checkout">
+  <meta property="og:description" content="Review your bag and check out your one-of-one REEVA pieces.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&display=swap">
+  <link rel="icon" type="image/png" href="img/home/favicon.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="costura/costura.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/collection-center.css">
+  <link rel="stylesheet" href="css/marketplace.css">
+  <link rel="stylesheet" href="css/about-reeva.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/info.css">
+</head>
+<body data-page="checkout">
+  <!-- El navbar, el footer, la bolsa y la vista rápida los crean js/navbar.js y js/components.js (una sola vez para todo el sitio) -->
+  <!-- ===== PÁGINA: CHECKOUT ===== -->
+  <main class="page" id="main">
+  <!-- ====== CABECERA ====== -->
+  <section class="phead phead--blog">
+    <div class="wrap phead__grid">
+      <div>
+        <span class="eyebrow">Your bag</span>
+        <h1 class="h-xxl">Check<span class="phead__accent">out</span></h1>
+      </div>
+      <p class="lead">Every piece is one of one, so there are no quantities: if it's in your bag, it's yours to claim.</p>
+    </div>
+  </section>
+
+  <section class="cart">
+    <div class="wrap cart__grid" id="cartGrid">
+      <!-- Piezas en la bolsa -->
+      <div class="cart__items">
+        <h2 class="h-l">Your pieces</h2>
+        <ul class="cart__list" id="cartList"></ul>
+        <div class="cart__empty" id="cartEmpty" hidden>
+          <p class="h-l">Your bag is empty.</p>
+          <p class="lead">Every piece here is one of one, so don't wait too long.</p>
+          <a href="marketplace.html" class="btn">Browse the Marketplace <span class="arr">&rarr;</span></a>
+        </div>
+        <div class="cart__total" id="cartTotalRow"><span>Total</span><span id="cartTotal">$0</span></div>
+      </div>
+
+      <!-- Formulario de pedido (validado) -->
+      <form class="dform cform" id="checkoutForm" data-validate novalidate>
+        <h3>Your details</h3>
+        <label>Full name <input name="name" required placeholder="Ana Pérez" autocomplete="name" maxlength="60"></label>
+        <label>Email <input name="email" type="email" required placeholder="ana@email.com" autocomplete="email" maxlength="254"></label>
+        <div class="cform__row">
+          <label>Phone <input name="phone" type="tel" required placeholder="+507 6000-0000" autocomplete="tel" maxlength="20"></label>
+          <label>City <input name="city" required placeholder="Panama City" autocomplete="address-level2" maxlength="60"></label>
+        </div>
+        <label>Delivery address <input name="address" required placeholder="Street, building, apartment" autocomplete="street-address" maxlength="120"></label>
+        <label>Notes (optional) <textarea name="notes" maxlength="300" placeholder="Anything we should know?"></textarea></label>
+        <button class="btn" type="submit" id="placeOrder">Place order <span class="arr">&rarr;</span></button>
+        <p class="cform__note">This is a demo checkout: no payment is taken and your order is saved only in this browser.</p>
+      </form>
+    </div>
+
+    <!-- Confirmación del pedido -->
+    <div class="wrap" id="orderDone" hidden>
+      <div class="order" role="status">
+        <span class="eyebrow eyebrow--cream">Order received</span>
+        <h2 class="h-xl">Thank you, <span id="orderName"></span>!</h2>
+        <p class="order__id" id="orderId"></p>
+        <p class="lead">We'll email you to arrange delivery. Your pieces:</p>
+        <ul class="order__list" id="orderItems"></ul>
+        <a href="marketplace.html" class="btn btn--cream">Keep browsing <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="costura/costura.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/counters.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/validacion.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

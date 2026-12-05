@@ -1,0 +1,16 @@
+/* REEVA | variables.css — único lugar para cambiar el diseño: colores, tipografía, botones y espaciados.
+   Se carga primero en todas las páginas. Usa siempre var(--...) en los demás CSS. */
+:root {
+  /* Colores */
+  --rojo: #cb1b03; --rojo-osc: #9e1502; --azul: #25799b; --azul-osc: #1a5a74;
+  --celeste: #a2c5d8; --crema: #f7e6cb; --crema-2: #f2dcb9; --papel: #fbf1e0; --tinta: #2a1610;
+  /* Tipografía (Outfit se carga desde Google Fonts en el <head>) */
+  --font: "Garet", "Outfit", system-ui, sans-serif;
+  --fw-normal: 400; --fw-bold: 800;
+  /* Botones */
+  --btn-pad: 16px 28px; --btn-radius: 999px; --btn-border: 2px;
+  /* Espaciados */
+  --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 40px; --sp-5: 64px; --sp-6: 110px;
+  /* Layout y movimiento */
+  --ease: cubic-bezier(.22, 1, .36, 1); --nav-h: 84px; --wrap: 1320px; --radius: 28px;
+}
